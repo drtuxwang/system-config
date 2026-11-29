@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Sequoia PGP 1.4.1 (Official) source code
+# Sequoia PGP 1.5.1 (Official) source code
 #
 
 set -e
@@ -8,7 +8,7 @@ set -e
 
 app_settings() {
     NAME="sequoia-pgp"
-    VERSION="1.4.1"
+    VERSION="1.5.1"
     PORT="source-rust"
 
     APP_DIRECTORY="${NAME}_$VERSION-$PORT"
