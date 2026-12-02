@@ -90,6 +90,13 @@ menu_applications:
   checks:
   - geeqie
 - button:
+    name: signal
+    color: '#ffcc00'
+    label: Signal
+    run: exec signal &
+  checks:
+  - signal-desktop
+- button:
     name: vlc
     color: '#ffcc00'
     label: VLC
