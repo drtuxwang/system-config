@@ -165,7 +165,7 @@ menu_applications:
     label: Zoom
     run: exec zoom &
   checks:
-  - zoom
+  - /opt/zoom/zoom
 - button:
     name: close
     color: '#ff0000'
