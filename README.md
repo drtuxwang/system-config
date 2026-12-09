@@ -128,7 +128,6 @@ the years.
  * docker/oraclelinux-8/           oralcelinux:8 based Docker images
  * docker/oraclelinux-9/           oralcelinux:9 based Docker images
  * docker/python-3.14/             python:3.14-slim-trixie based Docker images
- * docker/registry-2.6/            registry:2.6 based Docker Registry server app
  * docker/scratch/                 scratch Docker image
  * docker/rockylinux-10/           rockylinux:10 based Docker images
  * docker/rockylinux-9/            rockylinux:9 based Docker images
@@ -190,9 +189,10 @@ the years.
  * software/get-libreoffice.bash   LibreOffice 26.2.5.2 (Official) portable app
  * software/get-openjdk-jdk.bash   OpenJDK JDK 21.0.11 (Official) portable app
  * software/get-openmpi.bash       Open MPI 5.0.10 (Official) source code
- * software/get-python.bash        Python 3.14.10 (Official) source code
+ * software/get-python.bash        Python 3.14.11 (Official) source code
  * software/get-sequoia-pgp.bash   Sequoia PGP 1.4.1 (Official) source code
  * software/get-shotcut.bash       Shotcut 26.1.30 (Official) portable app
+ * software/get-signal.bash        Signal Desktop Latest (Official) portable app
  * software/get-tmux.bash          TMUX 3.8 (Official) source code
  * software/get-wesnoth.bash       Wesnoth 1.18.8 (Debian 13) bubblewrap portable app
  * software/get-wine.bash          WiNE 11.0 (Offical) bubblewrap portable app

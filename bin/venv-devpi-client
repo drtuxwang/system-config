@@ -5,8 +5,8 @@
 
 virtualenv_setup() {
     VENV_PYTHON="python3"
-    VENV_PACKAGE="devpi-client==6.0.7"
-    VENV_DEPENDS="devpi-common==3.7.2"
+    VENV_PACKAGE="devpi-client==7.2.1"
+    VENV_DEPENDS="devpi-common==4.0.4"
 }
 
 

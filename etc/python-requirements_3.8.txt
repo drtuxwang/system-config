@@ -33,6 +33,8 @@ Pygments                     # ==2.17.2 (old version)
 pyinstrument                 # ==None
 pylint                       # ==3.2.7 (old version)
 pyproject-hooks              # ==None
+python-slugify               # ==8.0.4 (old version)
+PyYAML                       # ==6.0.3 (old version)
 pyzstd                       # ==0.18.0 (old version)
 requests                     # ==2.32.4 (old version)
 setuptools                   # ==75.3.2 (old version)

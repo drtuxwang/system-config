@@ -23,8 +23,8 @@ import dicttoxml  # type: ignore
 import xmltodict  # type: ignore
 import yaml  # type: ignore
 
-RELEASE = '3.1.0'
-VERSION = 20261023
+RELEASE = '3.1.1'
+VERSION = 20261208
 
 
 class Config:
@@ -71,17 +71,18 @@ class Config:
         """
         Return (cmdline, daemon_flag) or None
         """
-        for x in (
-            name,
-            '.'.join(name.split('.')[:3]),
-            '.'.join(name.split('.')[:2]),
-            f"{name.split('/', 1)[0]}/",
-        ):
-            mimeapp = self._mimeapps.get(x)
-            if mimeapp:
-                if view:
-                    return self.get_app(mimeapp.split()[-1])
-                return self.get_app(mimeapp.split()[0])
+        if name:
+            for x in (
+                name,
+                '.'.join(name.split('.')[:3]),
+                '.'.join(name.split('.')[:2]),
+                f"{name.split('/', 1)[0]}/",
+            ):
+                mimeapp = self._mimeapps.get(x)
+                if mimeapp:
+                    if view:
+                        return self.get_app(mimeapp.split()[-1])
+                    return self.get_app(mimeapp.split()[0])
         return None
 
 

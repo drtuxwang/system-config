@@ -6,6 +6,7 @@ click                        # ==8.1.8 (old version)
 dnspython                    # ==2.7.0 (old version)
 filelock                     # ==3.19.1 (old version)
 Glances                      # ==4.4.1 (old version)
+idna                         # ==3.19 (old version)
 importlib-metadata           # ==7.2.1 (required by isort for 3.9)
 imagesize                    # ==1.5.0 (old version)
 installer                    # ==None
@@ -26,6 +27,8 @@ pyflakes                     # ==3.4.0 (old version)
 pyinstrument                 # ==None
 pylint                       # ==3.3.9 (old version)
 pyproject-hooks              # ==None
+python-slugify               # ==8.0.4 (old version)
+PyYAML                       # ==6.0.3 (old version)
 pyzstd                       # ==0.18.0 (old version)
 requests                     # ==2.32.5 (old version)
 setuptools                   # ==82.0.1 (old version)

@@ -24,7 +24,6 @@ BUILD_DIRS := \
 	httpd-2.4 \
 	nginx-1.26 \
 	python-3.14 \
-	registry-2.6 \
 	scratch
 STABLE_DIRS := \
 	debian-13/ops \

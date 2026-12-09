@@ -109,10 +109,7 @@ class Menu:
             if Path(check).exists() or Path(path, check).exists():
                 return True
             for directory in os.environ.get('PATH', '').split(os.pathsep):
-                if (
-                    list(Path(directory).parent.glob(f'*/{check}')) +
-                    list(Path(directory).parent.glob(f'*/*/{check}'))
-                ):
+                if list(Path(directory).parent.glob(f'*/{check}')):
                     return True
         return False
 
@@ -173,11 +170,11 @@ class Menu:
         for menu in [x for x in config if x.startswith('menu')]:
             found = []
             for item in config[menu]:
-                check = item.get('check')
-                if check:
-                    if not cls.check_software(check):
+                checks = item.get('checks')
+                if checks:
+                    if not cls.check_software(checks):
                         continue
-                    del item['check']
+                    del item['checks']
                 found.append(item)
             config[menu] = found
 

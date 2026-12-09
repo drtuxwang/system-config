@@ -90,6 +90,13 @@ menu_applications:
   checks:
   - geeqie
 - button:
+    name: signal
+    color: '#ffcc00'
+    label: Signal
+    run: exec signal &
+  checks:
+  - signal-desktop
+- button:
     name: vlc
     color: '#ffcc00'
     label: VLC
@@ -158,7 +165,7 @@ menu_applications:
     label: Zoom
     run: exec zoom &
   checks:
-  - zoom
+  - /opt/zoom/zoom
 - button:
     name: close
     color: '#ff0000'
@@ -186,7 +193,7 @@ menu_games:
     label: Frozen Bubble
     run: exec frozen-bubble &
   checks:
-  - frozen-bubble
+  - /usr/games/frozen-bubble
 - button:
     name: gnome-hearts
     color: '#ffcc00'
@@ -200,7 +207,7 @@ menu_games:
     label: Hexxagon
     run: exec hexxagon &
   checks:
-  - hexxagon
+  - /usr/games/hexxagon
 - button:
     name: mines
     color: '#ffcc00'
@@ -214,7 +221,7 @@ menu_games:
     label: Neverputt
     run: exec neverputt &
   checks:
-  - neverputt
+  - /usr/games/neverputt
 - button:
     name: reversi
     color: '#ffcc00'
@@ -354,7 +361,7 @@ menu_utility:
     label: Scanner
     run: exec xsane &
   checks:
-  - xsane
+  - /bin/xsane
 - button:
     name: xkill
     color: '#00ffff'
@@ -406,7 +413,7 @@ menu_system:
     label: Hardware Info
     run: exec hardinfo &
   checks:
-  - hardinfo
+  - hardinfo2
 - button:
     name: parestart
     color: '#ffff00'
