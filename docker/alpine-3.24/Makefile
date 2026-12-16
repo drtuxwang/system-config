@@ -1,7 +1,7 @@
-BASE_IMAGE := i386/alpine:3.23
-IMAGE := drtuxwang/i386-alpine-dev:3.23
-NAME := alpine323-dev32
-HOSTNAME := alpine323-dev32
+BASE_IMAGE := alpine:3.24
+IMAGE := drtuxwang/alpine-dev:3.24
+NAME := alpine324-dev
+HOSTNAME := alpine324-dev
 DOCKER_BUILD := docker buildx build $(DOCKER_BUILD_FLAGS)
 ifeq ($(shell docker --help | grep -c buildx), 0)
 	DOCKER_BUILD := docker build
