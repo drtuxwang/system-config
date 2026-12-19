@@ -153,16 +153,17 @@ prepare_start() {
 create_app() {
     umask 022
 
-    mkdir -p Downloads/${0##*/}
-    cd Downloads/${0##*/}
+    mkdir -p "Downloads/${0##*/}"
+    pushd "Downloads/${0##*/}"
     get_files
+    popd
 
-    rm -rf "../../$APP_DIRECTORY.part"
-    mkdir "../../$APP_DIRECTORY.part" || exit 1
-    cd "../../$APP_DIRECTORY.part"
+    rm -rf "$APP_DIRECTORY.part"
+    mkdir "$APP_DIRECTORY.part" || exit 1
+    pushd "$APP_DIRECTORY.part"
     prepare_files
+    popd
 
-    cd ..
     rm -rf "$APP_DIRECTORY"
     mv "$APP_DIRECTORY.part" "$APP_DIRECTORY"
     prepare_start
