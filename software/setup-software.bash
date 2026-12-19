@@ -32,7 +32,7 @@ check_files () {
             [ -f "$FILE" ] || echo "ERROR: $FILE"
             ;;
         *)
-            echo "Missing: Downloads/$FILE"
+            echo "Missing: Downloads/${0##*/}/$FILE"
             exit 1
             ;;
         esac
@@ -52,7 +52,7 @@ get_files() {
             cp -p "$FILE" .
             ;;
         *)
-            echo "Missing: Downloads/$FILE"
+            echo "Missing: Downloads/${0##*/}/$FILE"
             exit 1
             ;;
         esac
@@ -95,7 +95,7 @@ remove_file() {
 prepare_files() {
     for FILE in $APP_FILES
     do
-        unpack_file "../Downloads/${FILE##*/}"
+        unpack_file "../Downloads/${0##*/}/${FILE##*/}"
     done
     for FILE in $APP_UNPACK
     do
@@ -153,13 +153,13 @@ prepare_start() {
 create_app() {
     umask 022
 
-    mkdir -p Downloads
-    cd Downloads
+    mkdir -p Downloads/${0##*/}
+    cd Downloads/${0##*/}
     get_files
 
-    rm -rf "../$APP_DIRECTORY.part"
-    mkdir "../$APP_DIRECTORY.part" || exit 1
-    cd "../$APP_DIRECTORY.part"
+    rm -rf "../../$APP_DIRECTORY.part"
+    mkdir "../../$APP_DIRECTORY.part" || exit 1
+    cd "../../$APP_DIRECTORY.part"
     prepare_files
 
     cd ..
