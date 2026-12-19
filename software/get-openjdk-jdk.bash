@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# OpenJDK JDK 21.0.11 (Official) portable app
+# OpenJDK JDK 21.0.13 (Official) portable app
 #
 
 set -e
@@ -8,12 +8,13 @@ set -e
 
 app_settings() {
     NAME="openjdk-jdk"
-    VERSION="21.0.11_10"
+    VERSION="21.0.13"
+    BUILD="1_2"
     PORT="linux64-x86"
 
     APP_DIRECTORY="${NAME}_${VERSION%_*}-$PORT"
     APP_FILES="
-        https://github.com/adoptium/temurin${VERSION%%.*}-binaries/releases/download/jdk-${VERSION//_/%2B}/OpenJDK${VERSION%%.*}U-jdk_x64_linux_hotspot_$VERSION.tar.gz
+        https://github.com/adoptium/temurin${VERSION%%.*}-binaries/releases/download/jdk-$VERSION.${BUILD/_/%2B}/OpenJDK21U-jdk_x64_linux_hotspot_$VERSION.$BUILD.tar.gz
     "
     APP_SHELL="
         mv jdk-*/* .

@@ -187,7 +187,7 @@ the years.
  * software/get-isolinux.bash      ISOLIUX 4.05 (Debian 7) boot loader
  * software/get-k3s.bash           K3S 1.34.11 (Official) portable app
  * software/get-libreoffice.bash   LibreOffice 26.2.5.2 (Official) portable app
- * software/get-openjdk-jdk.bash   OpenJDK JDK 21.0.11 (Official) portable app
+ * software/get-openjdk-jdk.bash   OpenJDK JDK 21.0.13 (Official) portable app
  * software/get-openmpi.bash       Open MPI 5.0.10 (Official) source code
  * software/get-python.bash        Python 3.14.11 (Official) source code
  * software/get-sequoia-pgp.bash   Sequoia PGP 1.4.1 (Official) source code
