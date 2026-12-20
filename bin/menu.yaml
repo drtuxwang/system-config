@@ -265,6 +265,13 @@ menu_games:
   checks:
   - assaultcube
 - button:
+    name: freecol
+    color: '#ffff00'
+    label: FreeCol
+    run: exec freecol &
+  checks:
+  - FreeCol.jar
+- button:
     name: gta3
     color: '#ffff00'
     label: GTA 3
