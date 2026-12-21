@@ -2,4 +2,3 @@ cmdline_apps: true
 guest_user: true
 gui_apps: true
 sudo_commands: true
-zram_swap: true
