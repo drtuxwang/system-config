@@ -11,10 +11,10 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Union
+from typing import Any, Generator, Union
 
-RELEASE = '2.9.0'
-VERSION = 20251221
+RELEASE = '2.10.0'
+VERSION = 20261221
 
 
 class FileStat:
@@ -236,17 +236,32 @@ class FileUtil:
 
         return str(path_new)
 
-    @staticmethod
+    @classmethod
     def strings(
+        cls,
         file: Union[str, Path],
         pattern: str,
         full: bool = False,
     ) -> str:
         """
-        Return first match of pattern in binary file
+        Return matches of pattern in binary file (deprecated)
+        """
+        if full:
+            return '\n'.join(cls.fstrings(file, pattern))
+        try:
+            return next(cls.fstrings(file, pattern))
+        except StopIteration:
+            return ''
+
+    @staticmethod
+    def fstrings(
+        file: Union[str, Path],
+        pattern: str,
+    ) -> Generator[str, None, None]:
+        """
+        Yield matches of pattern in binary file
         """
         is_match = re.compile(pattern)
-        matches = []
         try:
             with Path(file).open('rb') as ifile:
                 string = ''
@@ -260,16 +275,12 @@ class FileUtil:
                         else:
                             if len(string) >= 4:
                                 if is_match.search(string):
-                                    if full:
-                                        matches.append(string)
-                                        continue
-                                    return string
+                                    yield string
                             string = ''
             if len(string) >= 4 and is_match.search(string):
-                matches.append(string)
+                yield string
         except OSError:
             pass
-        return '\n'.join(matches)
 
     @staticmethod
     def tmpdir(name: Union[str, Path] = None) -> str:

@@ -30,8 +30,8 @@ from subtask_mod import Batch, Child, ExecutableCallError
 if os.name == 'nt':
     import winreg  # pylint: disable=import-error
 
-RELEASE = '7.2.1'
-VERSION = 20261022
+RELEASE = '7.3.0'
+VERSION = 20261221
 MYIP_URL = 'http://ifconfig.me'
 
 # pylint: disable=too-many-lines
@@ -508,12 +508,12 @@ class OperatingSystem:
             if task.has_output():
                 try:
                     glibc = task.get_output()[0].split()[2]
-                    version = FileUtil.strings(
-                        glibc, 'GNU C Library').split(
-                            'version')[1].replace(',', ' ').split()[0]
+                    version = next(
+                        FileUtil.fstrings(glibc, 'GNU C Library')
+                    ).split('version')[1].replace(',', ' ').split()[0]
                     if version.endswith('.'):
                         version = version[:-1]
-                except IndexError:
+                except (IndexError, StopIteration):
                     pass
                 else:
                     Writer.output(

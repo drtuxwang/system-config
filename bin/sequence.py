@@ -21,7 +21,7 @@ class Options:
 
     def get_commas(self) -> Generator[str, None, None]:
         """
-        Comma generator.
+        Yield commas
         """
         if self._args.alldays or self._args.weekdays and self._args.weekends:
             commas = [' ', ' ', ' ', ' ', ',', ' ', ',']
@@ -36,7 +36,7 @@ class Options:
 
     def get_numbers(self) -> Generator[str, None, None]:
         """
-        Number generator.
+        Yield numbers
         """
         for number in range(self._args.first[0], self._args.last[0]+1):
             yield str(number)

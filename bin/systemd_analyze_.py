@@ -37,7 +37,7 @@ class Main:
     @staticmethod
     def _get_timings(line: str) -> Generator[tuple, None, None]:
         """
-        Return (delay, name) timings
+        Yield (delay, name) timings
         """
         isjunk = re.compile(r'^Startup finished in |\(|\)| =.*')
         for timing in isjunk.sub('', line).split(' + '):

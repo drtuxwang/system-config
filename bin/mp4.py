@@ -267,14 +267,14 @@ class Media:
 
     def get_stream(self) -> Generator[Tuple[int, str], None, None]:
         """
-        Return stream
+        Yield stream
         """
         for key, value in sorted(self._stream.items()):
             yield key, value
 
     def get_stream_audio(self) -> Generator[Tuple[int, str], None, None]:
         """
-        Return audio stream
+        Yield audio stream
         """
         for key, value in sorted(self._stream.items()):
             if value.startswith('Audio: '):

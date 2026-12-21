@@ -319,11 +319,14 @@ class Options:
             for path in firefox_path.glob(
                 '*/storage/default/moz-extension*/*/*.sqlite'
             ):
-                if (
-                    FileUtil.strings(path, 'video') and
-                    FileUtil.strings(path, 'downloaded')
-                ):
-                    cls._redirect_tmpdir(Path(str(path).split('^', 1)[0]))
+                try:
+                    if (
+                        next(FileUtil.fstrings(path, 'video')) and
+                        next(FileUtil.fstrings(path, 'downloaded'))
+                    ):
+                        cls._redirect_tmpdir(Path(str(path).split('^', 1)[0]))
+                except StopIteration:
+                    pass
 
     def parse(self, args: List[str]) -> None:
         """

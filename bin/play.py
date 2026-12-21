@@ -137,7 +137,7 @@ class Media:
 
     def get_stream(self) -> Generator[Tuple[int, str], None, None]:
         """
-        Generates (stream-number, information) tuples.
+        Yield (stream-number, information) tuples.
         """
         for key, value in sorted(self._stream.items()):
             yield key, value

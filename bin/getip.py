@@ -73,7 +73,7 @@ class Main:
     @staticmethod
     def resolve(host: str) -> Generator[str, None, None]:
         """
-        Return list of IP addresses
+        Yield IP addresses
         """
         client = dns.resolver.Resolver()
         try:

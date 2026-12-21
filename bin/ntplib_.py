@@ -134,7 +134,7 @@ class Main:
     @staticmethod
     def get_server() -> Generator[str, None, None]:
         """
-        Return NTP server IP address
+        Yield NTP server IP address
         """
         client = dns.resolver.Resolver(configure=False)
         client.nameservers = DNS_SERVERS
