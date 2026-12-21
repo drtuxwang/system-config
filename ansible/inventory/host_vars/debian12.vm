@@ -2,4 +2,3 @@ cmdline_apps: true
 gui_apps: true
 sudo_commands: true
 vncserver: true
-zram_swap: true
