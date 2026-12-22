@@ -75,9 +75,11 @@ the years.
  * config/daemon.json              Copy to "/etc/docker/" for Docker daemon setup
  * config/geeqie-animate.desktop   Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-edit.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
+ * config/geeqie-open.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-play.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-rotate270.desktop Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-rotate90.desktop  Copy to "~/.config/geeqie/applications" for Geeqie plugin
+ * config/geeqie-view.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqierc.xml             Copy to "~/.config/geeqie/" for Geeqie setup
  * config/geeqierc.xml-deb12       Copy to "~/.config/geeqie/" for Geeqie setup
  * config/gitconfig                Copy to "~/.gitconfig" and edit

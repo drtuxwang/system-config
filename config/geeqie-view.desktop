@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=User View File
+TryExec=view.py
+Exec=view.py %U
+Categories=X-Geeqie;
+OnlyShowIn=X-Geeqie;

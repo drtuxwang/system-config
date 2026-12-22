@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=User Open File
+TryExec=open.py
+Exec=open.py %U
+Categories=X-Geeqie;
+OnlyShowIn=X-Geeqie;
