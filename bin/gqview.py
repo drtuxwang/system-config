@@ -109,19 +109,19 @@ class Options:
             if path.name in ('-v', '--version'):
                 Exec(self._gqview.get_cmdline() + ['--version']).run()
             if not path.exists():
-                self._gqview.set_args(args[1:])
+                self._gqview.set_args(['-n'] + args[1:])
                 return
         selections = [
             str(x)
             for x in paths
             if x.is_file() or list(x.glob('*'))
-            ]
+        ]
         try:
             selected = self.select(selections)
             print("GQView selection:", selected)
-            self._gqview.set_args([selected])
+            self._gqview.set_args(['-n', selected])
         except IndexError:
-            self._gqview.set_args([os.curdir])
+            self._gqview.set_args(['-n', os.curdir])
 
 
 class Configuration:
