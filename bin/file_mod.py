@@ -13,8 +13,8 @@ import time
 from pathlib import Path
 from typing import Any, Generator, Union
 
-RELEASE = '2.10.0'
-VERSION = 20261221
+RELEASE = '2.10.1'
+VERSION = 20261222
 
 
 class FileStat:
@@ -236,23 +236,6 @@ class FileUtil:
 
         return str(path_new)
 
-    @classmethod
-    def strings(
-        cls,
-        file: Union[str, Path],
-        pattern: str,
-        full: bool = False,
-    ) -> str:
-        """
-        Return matches of pattern in binary file (deprecated)
-        """
-        if full:
-            return '\n'.join(cls.fstrings(file, pattern))
-        try:
-            return next(cls.fstrings(file, pattern))
-        except StopIteration:
-            return ''
-
     @staticmethod
     def fstrings(
         file: Union[str, Path],
@@ -281,6 +264,23 @@ class FileUtil:
                 yield string
         except OSError:
             pass
+
+    @classmethod
+    def strings(
+        cls,
+        file: Union[str, Path],
+        pattern: str,
+        full: bool = False,
+    ) -> str:
+        """
+        Return matches of pattern in binary file (deprecated)
+        """
+        if full:
+            return '\n'.join(cls.fstrings(file, pattern))
+        try:
+            return next(cls.fstrings(file, pattern))
+        except StopIteration:
+            return ''
 
     @staticmethod
     def tmpdir(name: Union[str, Path] = None) -> str:
