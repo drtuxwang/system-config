@@ -353,7 +353,7 @@ class Encoder:
             byte = child.stdout.read(1)
             line += byte.decode(errors='replace')
             match byte:
-                case None:
+                case b'':
                     break
                 case b'\n' | b'\r':
                     if not ispattern.search(line):
