@@ -23,8 +23,8 @@ import dicttoxml  # type: ignore
 import xmltodict  # type: ignore
 import yaml  # type: ignore
 
-RELEASE = '3.1.1'
-VERSION = 20261208
+RELEASE = '3.1.2'
+VERSION = 20261223
 
 
 class Config:
@@ -196,14 +196,15 @@ class Data:
             return data
         mytype = data.get('@type')
         if data.get('#text'):
-            if mytype == 'float':
-                item = float(data.get('#text'))
-            elif mytype == 'int':
-                item = int(data.get('#text'))
-            elif mytype == 'bool':
-                item = bool(data.get('#text'))
-            else:
-                item = data.get('#text')
+            match mytype:
+                case 'float':
+                    item = float(data.get('#text'))
+                case 'int':
+                    item = int(data.get('#text'))
+                case 'bool':
+                    item = bool(data.get('#text'))
+                case _:
+                    item = data.get('#text')
             return item
         if mytype == 'list':
             items = [y for x, y in data.items() if x != '@type'][0]
@@ -249,18 +250,25 @@ class Data:
         """
         Decode data and return dict.
         """
-        if config == 'BSON':
-            blocks = self._decode_bson(data)
-        elif config == 'JSON':
-            blocks = self._decode_json(data.decode(errors='replace'), check)
-        elif config == 'XML':
-            blocks = self._decode_xml(data.decode(errors='replace'))
-        elif config == 'YAML':
-            blocks = self._decode_yaml(data.decode(errors='replace'), check)
-        else:
-            raise ConfigError(
-                f'Cannot handle decoding "{config}" format.',
-            )
+        match config:
+            case 'BSON':
+                blocks = self._decode_bson(data)
+            case 'JSON':
+                blocks = self._decode_json(
+                    data.decode(errors='replace'),
+                    check,
+                )
+            case 'XML':
+                blocks = self._decode_xml(data.decode(errors='replace'))
+            case 'YAML':
+                blocks = self._decode_yaml(
+                    data.decode(errors='replace'),
+                    check,
+                )
+            case _:
+                raise ConfigError(
+                     f'Cannot handle decoding "{config}" format.',
+                )
         return blocks
 
     @classmethod

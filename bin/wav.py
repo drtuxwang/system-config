@@ -332,16 +332,17 @@ class Encoder:
         while True:
             byte = child.stdout.read(1)
             line += byte.decode(errors='replace')
-            if not byte:
-                break
-            if byte in (b'\n', b'\r'):
-                if not ispattern.search(line):
+            match byte:
+                case None:
+                    break
+                case b'\n' | b'\r':
+                    if not ispattern.search(line):
+                        sys.stdout.write(line)
+                        sys.stdout.flush()
+                    line = ''
+                case b'\r':
                     sys.stdout.write(line)
-                    sys.stdout.flush()
-                line = ''
-            elif byte == b'\r':
-                sys.stdout.write(line)
-                line = ''
+                    line = ''
 
         if not ispattern.search(line):
             logger.info(line)

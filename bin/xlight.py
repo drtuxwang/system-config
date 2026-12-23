@@ -182,12 +182,13 @@ class Backlight:
         """
         brightness = self.get_brightness()
         if change:
-            if change == '+':
-                new_brightness = min(brightness + self._step, self._max)
-            elif change == '-':
-                new_brightness = max(brightness - self._step, 0)
-            else:
-                new_brightness = self._default
+            match change:
+                case '+':
+                    new_brightness = min(brightness + self._step, self._max)
+                case '-':
+                    new_brightness = max(brightness - self._step, 0)
+                case _:
+                    new_brightness = self._default
             self.set_brightness(brightness, new_brightness)
         else:
             self.set_brightness(brightness, brightness)

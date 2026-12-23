@@ -112,28 +112,28 @@ class Options:
         """
         self._parse_args(args[1:])
 
-        mode = self._args.mode
-        if mode == 'r':
-            self._xmod = 0o500
-            self._fmod = 0o400
-        elif mode == 'rg':
-            self._xmod = 0o550
-            self._fmod = 0o440
-        elif mode == 'ra':
-            self._xmod = 0o555
-            self._fmod = 0o444
-        elif mode == 'w':
-            self._xmod = 0o700
-            self._fmod = 0o600
-        elif mode == 'wg':
-            self._xmod = 0o750
-            self._fmod = 0o640
-        elif mode == 'wa':
-            self._xmod = 0o755
-            self._fmod = 0o644
-        else:
-            self._xmod = 0o755
-            self._fmod = 0o644
+        match self._args.mode:
+            case 'r':
+                self._xmod = 0o500
+                self._fmod = 0o400
+            case 'rg':
+                self._xmod = 0o550
+                self._fmod = 0o440
+            case 'ra':
+                self._xmod = 0o555
+                self._fmod = 0o444
+            case 'w':
+                self._xmod = 0o700
+                self._fmod = 0o600
+            case 'wg':
+                self._xmod = 0o750
+                self._fmod = 0o640
+            case 'wa':
+                self._xmod = 0o755
+                self._fmod = 0o644
+            case _:
+                self._xmod = 0o755
+                self._fmod = 0o644
 
 
 class Main:

@@ -30,8 +30,8 @@ from subtask_mod import Batch, Child, ExecutableCallError
 if os.name == 'nt':
     import winreg  # pylint: disable=import-error
 
-RELEASE = '7.3.0'
-VERSION = 20261221
+RELEASE = '7.4.0'
+VERSION = 20261223
 MYIP_URL = 'http://ifconfig.me'
 
 # pylint: disable=too-many-lines
@@ -608,10 +608,11 @@ class OperatingSystem:
         info['CPU Processors'] = []
         info['CPU Cache'] = {}
         info['CPU Vulnerabilities'] = []
-        if Platform.get_arch() == 'x86':
-            info['CPU Type'] = 'x86'
-        elif Platform.get_arch() == 'x86_64':
-            info['CPU Type'] = 'x86'
+        match Platform.get_arch():
+            case 'x86':
+                info['CPU Type'] = 'x86'
+            case 'x86_64':
+                info['CPU Type'] = 'x86'
         return info
 
     def get_sys_info(self) -> dict:
@@ -692,24 +693,29 @@ class PosixSystem(OperatingSystem):
                     f'{battery.get_type()} ' f'{battery.get_capacity_max()}'
                     f'mAh/{battery.get_voltage()}mV'
                 )
-                if battery.get_charge() == '-':
-                    state = '-'
-                    if battery.get_rate() > 0:
-                        state += str(battery.get_rate()) + 'mA'
-                        if battery.get_voltage() > 0:
-                            power = battery.get_rate() * battery.get_voltage()
-                            state += f', {power / 1000000:4.2f}W'
-                        hours = battery.get_capacity() / battery.get_rate()
-                        state += f', {hours:3.1f}h'
-                elif battery.get_charge() == '+':
-                    state = '+'
-                    if battery.get_rate() > 0:
-                        state += str(battery.get_rate()) + 'mA'
-                        if battery.get_voltage() > 0:
-                            power = battery.get_rate() * battery.get_voltage()
-                            state += f', {power / 1000000:4.2f}W'
-                else:
-                    state = 'Unused'
+                match battery.get_charge():
+                    case '-':
+                        state = '-'
+                        if battery.get_rate() > 0:
+                            state += str(battery.get_rate()) + 'mA'
+                            if battery.get_voltage() > 0:
+                                power = (
+                                    battery.get_rate() * battery.get_voltage()
+                                )
+                                state += f', {power / 1000000:4.2f}W'
+                            hours = battery.get_capacity() / battery.get_rate()
+                            state += f', {hours:3.1f}h'
+                    case '+':
+                        state = '+'
+                        if battery.get_rate() > 0:
+                            state += str(battery.get_rate()) + 'mA'
+                            if battery.get_voltage() > 0:
+                                power = (
+                                    battery.get_rate() * battery.get_voltage()
+                                )
+                                state += f', {power / 1000000:4.2f}W'
+                    case _:
+                        state = 'Unused'
 
                 # Add battery percent and threshold
                 start, stop = battery.get_thresholds()
@@ -1829,11 +1835,11 @@ class LinuxSystem(PosixSystem):
         ):
             try:
                 level = cls._read_file(cache, 'level')[0]
-                type_ = cls._read_file(cache, 'type')[0]
-                if type_ == 'Data':
-                    level += 'd'
-                elif type_ == 'Instruction':
-                    level += 'i'
+                match cls._read_file(cache, 'type')[0]:
+                    case 'Data':
+                        level += 'd'
+                    case 'Instruction':
+                        level += 'i'
                 info['CPU Cache'][level] = (
                     f"{int(cls._read_file(cache, 'size')[0].rstrip('K'))} KiB"
                 )

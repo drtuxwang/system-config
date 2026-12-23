@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 from typing import List
 
-RELEASE = '2.5.2'
-VERSION = 20250223
+RELEASE = '2.5.3'
+VERSION = 20261223
 
 
 class Tasks:
@@ -369,11 +369,12 @@ class _System:
         """
         Return True if running on Windows.
         """
-        if os.name == 'posix':
-            if os.uname()[0].startswith('cygwin'):
+        match os.name:
+            case 'posix':
+                if os.uname()[0].startswith('cygwin'):
+                    return True
+            case 'nt':
                 return True
-        elif os.name == 'nt':
-            return True
 
         return False
 

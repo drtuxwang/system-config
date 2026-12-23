@@ -69,12 +69,13 @@ class Options:
             self._pattern = 'Minimum|TTL'
         else:
             osname = os.uname()[0]
-            if osname == 'Darwin':
-                self._ping.set_args(['-t', '4', '-c', '3', host])
-            elif osname == 'Linux':
-                self._ping.set_args(['-w', '4', '-c', '3', host])
-            elif osname == 'SunOS':
-                self._ping.set_args(['-s', host, '64', '3'])
+            match osname:
+                case 'Darwin':
+                    self._ping.set_args(['-t', '4', '-c', '3', host])
+                case 'Linux':
+                    self._ping.set_args(['-w', '4', '-c', '3', host])
+                case 'SunOS':
+                    self._ping.set_args(['-s', host, '64', '3'])
 
 
 class Main:

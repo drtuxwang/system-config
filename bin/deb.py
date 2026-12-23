@@ -421,18 +421,18 @@ class Main:
         self._arch = self._options.get_arch()
         self._packages = self._read_dpkg_status()
 
-        mode = self._options.get_mode()
-        if mode == 'names':
-            self._show_names()
-        elif mode == 'list':
-            self._show_packages_info()
-        elif mode == 'depends':
-            for package_name in self._options.get_package_names():
-                self._show_dependent_packages([package_name], checked=[])
-        elif mode == 'nodepends':
-            self._show_nodependent_packages()
-        else:
-            Exec(self._options.get_dpkg().get_cmdline()).run()
+        match self._options.get_mode():
+            case 'names':
+                self._show_names()
+            case 'list':
+                self._show_packages_info()
+            case 'depends':
+                for package_name in self._options.get_package_names():
+                    self._show_dependent_packages([package_name], checked=[])
+            case 'nodepends':
+                self._show_nodependent_packages()
+            case _:
+                Exec(self._options.get_dpkg().get_cmdline()).run()
 
         return 0
 

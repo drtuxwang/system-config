@@ -48,12 +48,13 @@ class Options:
                     print("#!/usr/bin/env bash", file=ofile)
                     print("unset DBUS_SESSION_BUS_ADDRESS", file=ofile)
                     print("unset SESSION_MANAGER", file=ofile)
-                    if answer[0].lower() == 'g':
-                        print("dbus-launch gnome-session", file=ofile)
-                    elif answer[0].lower() == 'k':
-                        print("dbus-launch startkde", file=ofile)
-                    elif answer[0].lower() == 'x':
-                        print("dbus-launch startxfce4", file=ofile)
+                    match answer[0].lower():
+                        case 'g':
+                            print("dbus-launch gnome-session", file=ofile)
+                        case 'k':
+                            print("dbus-launch startkde", file=ofile)
+                        case 'x':
+                            print("dbus-launch startxfce4", file=ofile)
             except OSError as exception:
                 raise SystemExit(
                     f'{sys.argv[0]}: Cannot create ".vnc/xstartup" file.',

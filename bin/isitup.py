@@ -90,16 +90,16 @@ class Options:
             self._ping.set_args(['-w', '4', '-n', '3', host])
             self._pattern = 'Minimum|TTL'
         else:
-            osname = os.uname()[0]
-            if osname == 'Linux':
-                task = Batch(self._ping.get_cmdline() + ['-h'])
-                task.run(pattern='[-]w ')
-                if task.has_output():
-                    self._ping.set_args(['-w', '4', '-c', '3', host])
-                else:
-                    self._ping.set_args(['-c', '3', host])
-            elif osname == 'SunOS':
-                self._ping.set_args(['-s', host, '64', '3'])
+            match os.uname()[0]:
+                case 'Linux':
+                    task = Batch(self._ping.get_cmdline() + ['-h'])
+                    task.run(pattern='[-]w ')
+                    if task.has_output():
+                        self._ping.set_args(['-w', '4', '-c', '3', host])
+                    else:
+                        self._ping.set_args(['-c', '3', host])
+                case 'SunOS':
+                    self._ping.set_args(['-s', host, '64', '3'])
 
 
 class Main:

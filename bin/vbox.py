@@ -160,14 +160,15 @@ class Main:
         mode = options.get_mode()
         machines = options.get_machines()
 
-        if mode == 'view':
-            self._view()
-        elif mode == 'poweroff':
-            self._poweroff(machines)
-        elif mode == 'shutdown':
-            self._shutdown(machines)
-        else:
-            self._start(machines)
+        match mode:
+            case 'view':
+                self._view()
+            case 'poweroff':
+                self._poweroff(machines)
+            case 'shutdown':
+                self._shutdown(machines)
+            case _:
+                self._start(machines)
 
         return 0
 

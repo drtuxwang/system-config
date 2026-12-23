@@ -75,24 +75,25 @@ class Main:
             f'{battery.get_oem()} {battery.get_name()} {battery.get_type()} '
             f'{battery.get_capacity_max()}mAh/{battery.get_voltage()}mV'
         )
-        if battery.get_charge() == '-':
-            state = '-'
-            if battery.get_rate() > 0:
-                state += str(battery.get_rate()) + 'mA'
-                if battery.get_voltage() > 0:
-                    power = battery.get_rate() * battery.get_voltage()
-                    state += f', {power / 1000000:4.2f}W'
-                hours = battery.get_capacity() / battery.get_rate()
-                state += f', {hours:3.1f}h'
-        elif battery.get_charge() == '+':
-            state = '+'
-            if battery.get_rate() > 0:
-                state += str(battery.get_rate()) + 'mA'
-                if battery.get_voltage() > 0:
-                    power = battery.get_rate() * battery.get_voltage()
-                    state += f', {power / 1000000:4.2f}W'
-        else:
-            state = 'Unused'
+        match battery.get_charge():
+            case '-':
+                state = '-'
+                if battery.get_rate() > 0:
+                    state += str(battery.get_rate()) + 'mA'
+                    if battery.get_voltage() > 0:
+                        power = battery.get_rate() * battery.get_voltage()
+                        state += f', {power / 1000000:4.2f}W'
+                    hours = battery.get_capacity() / battery.get_rate()
+                    state += f', {hours:3.1f}h'
+            case '+':
+                state = '+'
+                if battery.get_rate() > 0:
+                    state += str(battery.get_rate()) + 'mA'
+                    if battery.get_voltage() > 0:
+                        power = battery.get_rate() * battery.get_voltage()
+                        state += f', {power / 1000000:4.2f}W'
+            case _:
+                state = 'Unused'
 
         # Add battery percent and threshold
         start, stop = battery.get_thresholds()
@@ -111,10 +112,11 @@ class Main:
         for battery in batteries:
             if battery.is_exist():
                 capacity += battery.get_capacity()
-                if battery.get_charge() == '-':
-                    rate -= battery.get_rate()
-                elif battery.get_charge() == '+':
-                    rate += battery.get_rate()
+                match battery.get_charge():
+                    case '-':
+                        rate -= battery.get_rate()
+                    case '+':
+                        rate += battery.get_rate()
 
         if capacity:
             if rate:

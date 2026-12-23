@@ -2,7 +2,7 @@
 """
 Python power handling module
 
-Copyright GPL v2: 2011-2024 By Dr Colin Kong
+Copyright GPL v2: 2011-2026 By Dr Colin Kong
 """
 
 import functools
@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 from typing import List, Tuple
 
-RELEASE = '2.5.2'
-VERSION = 20241201
+RELEASE = '2.5.3'
+VERSION = 20261223
 
 
 class Battery:
@@ -187,11 +187,11 @@ class BatteryAcpi(Battery):
                     if self._isjunk.sub('', line) == 'yes':
                         self._is_exist = True
                 elif line.startswith('charging state:'):
-                    state = self._isjunk.sub('', line)
-                    if state == 'discharging':
-                        self._info['charge'] = '-'
-                    elif state == 'charging':
-                        self._info['charge'] = '+'
+                    match self._isjunk.sub('', line):
+                        case 'discharging':
+                            self._info['charge'] = '-'
+                        case 'charging':
+                            self._info['charge'] = '+'
                 elif line.startswith('present rate:'):
                     self._info['rate'] = abs(int(self._isjunk.sub('', line)))
                 elif line.startswith('remaining capacity:'):
@@ -330,11 +330,11 @@ class BatteryPower(Battery):
                     if self._isjunk.sub('', line) == '1':
                         self._is_exist = True
                 elif '_STATUS=' in line:
-                    state = self._isjunk.sub('', line)
-                    if state == 'Discharging':
-                        self._info['charge'] = '-'
-                    elif state == 'Charging':
-                        self._info['charge'] = '+'
+                    match self._isjunk.sub('', line):
+                        case 'Discharging':
+                            self._info['charge'] = '-'
+                        case 'Charging':
+                            self._info['charge'] = '+'
                 elif '_CURRENT_NOW=' in line:
                     self._info['rate'] = abs(int(
                         int(self._isjunk.sub('', line)) / 1000

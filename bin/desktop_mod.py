@@ -2,7 +2,7 @@
 """
 Python graphical desktop module
 
-Copyright GPL v2: 2013-2024 By Dr Colin Kong
+Copyright GPL v2: 2013-2026 By Dr Colin Kong
 """
 
 import functools
@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 from typing import List
 
-RELEASE = '2.8.1'
-VERSION = 20241026
+RELEASE = '2.8.2'
+VERSION = 20261223
 
 
 class _System:
@@ -24,11 +24,12 @@ class _System:
         """
         Return True if running on Windows.
         """
-        if os.name == 'posix':
-            if os.uname()[0].startswith('cygwin'):
+        match os.name:
+            case 'posix':
+                if os.uname()[0].startswith('cygwin'):
+                    return True
+            case 'nt':
                 return True
-        elif os.name == 'nt':
-            return True
 
         return False
 

@@ -26,8 +26,8 @@ from file_mod import FileUtil
 from logging_mod import ColoredFormatter
 from subtask_mod import Task
 
-RELEASE = '2.1.1'
-VERSION = 20260731
+RELEASE = '2.1.2'
+VERSION = 20261223
 
 logger = logging.getLogger(__name__)
 console_handler = logging.StreamHandler()
@@ -86,15 +86,15 @@ class DebianDist:
         """
         try:
             data = path.read_bytes()
-            suffix = path.suffix
-            if suffix == '.zst':
-                data = pyzstd.decompress(data)  # pylint: disable=no-member
-            elif suffix == '.xz':
-                data = lzma.decompress(data)
-            elif suffix == '.bz2':
-                data = bz2.decompress(data)
-            elif suffix == '.gz':
-                data = gzip.decompress(data)
+            match path.suffix:
+                case '.zst':
+                    data = pyzstd.decompress(data)  # pylint: disable=no-member
+                case '.xz':
+                    data = lzma.decompress(data)
+                case '.bz2':
+                    data = bz2.decompress(data)
+                case '.gz':
+                    data = gzip.decompress(data)
         except (lzma.LZMAError, gzip.BadGzipFile, OSError) as exception:
             raise SystemExit(
                 f'{sys.argv[0]}: Cannot read "{path}" file.'
@@ -122,13 +122,13 @@ class DebianDist:
 
         try:
             data = path.read_bytes()
-            suffix = path.suffix
-            if suffix == '.xz':
-                data = lzma.decompress(data)
-            elif suffix == '.bz2':
-                data = bz2.decompress(data)
-            elif suffix == '.gz':
-                data = gzip.decompress(data)
+            match path.suffix:
+                case '.xz':
+                    data = lzma.decompress(data)
+                case '.bz2':
+                    data = bz2.decompress(data)
+                case '.gz':
+                    data = gzip.decompress(data)
         except (lzma.LZMAError, gzip.BadGzipFile, OSError) as exception:
             raise SystemExit(
                 f'{sys.argv[0]}: Cannot uncompress "{path}" file.'

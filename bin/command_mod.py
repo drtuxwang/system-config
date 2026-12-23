@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 from typing import Any, List, Sequence, Union
 
-RELEASE = '2.8.2'
-VERSION = 20261019
+RELEASE = '2.8.3'
+VERSION = 20261223
 
 
 class Command:
@@ -55,12 +55,13 @@ class Command:
             try:
                 info[key] = kwargs[key]
             except KeyError:
-                if key == 'pathextra':
-                    info[key] = []
-                elif key == 'platform':
-                    info[key] = ''
-                else:
-                    info[key] = None
+                match key:
+                    case 'pathextra':
+                        info[key] = []
+                    case 'platform':
+                        info[key] = ''
+                    case _:
+                        info[key] = None
         return info
 
     @classmethod
@@ -253,22 +254,23 @@ class Command:
     @staticmethod
     def _chars2args(chars: List[str]) -> List[str]:
         args = []
-        arg = []
+        arg: list = []
         quoted = False
         chars.append(' ')
         for char in chars:
-            if char == '"':
-                quoted = not quoted
-            elif char == 1:
-                arg.append('"')
-            elif char in (' ', '\t'):
-                if quoted:
+            match char:
+                case '"':
+                    quoted = not quoted
+                case 1:
+                    arg.append('"')
+                case ' ' | '\t':
+                    if quoted:
+                        arg.append(char)
+                    elif arg:
+                        args.append(''.join(arg))
+                        arg = []
+                case _:
                     arg.append(char)
-                elif arg:
-                    args.append(''.join(arg))
-                    arg = []
-            else:
-                arg.append(char)
         return args
 
     @classmethod
@@ -470,12 +472,12 @@ class Platform:
     @staticmethod
     def _get_arch_macos() -> str:
         # "/usr/sbin/sysct -a" => "hw.cpu64bit_capable: 1"
-        machine = os.uname()[-1]
         arch = 'unknown'
-        if machine == 'x86_64':
-            arch = 'x86_64'
-        elif machine == 'i386':
-            arch = 'x86'
+        match os.uname()[-1]:
+            case 'x86_64':
+                arch = 'x86_64'
+            case 'i386':
+                arch = 'x86'
         return arch
 
     @staticmethod
@@ -585,16 +587,16 @@ class Platform:
         """
         Return kernel version (ie '4.5', '5.2')
         """
-        system = cls.get_system()
         kernel = 'unknown'
-        if system in ('linux', 'macos'):
-            kernel = os.uname()[2]
-        elif system == 'windows':
-            kernel = (
-                cls._get_arch_windows_cygwin()
-                if os.name == 'posix'
-                else platform.version()
-            )
+        match cls.get_system():
+            case 'linux' | 'macos':
+                kernel = os.uname()[2]
+            case 'windows':
+                kernel = (
+                    cls._get_arch_windows_cygwin()
+                    if os.name == 'posix'
+                    else platform.version()
+                )
         return kernel
 
     @staticmethod
@@ -622,18 +624,18 @@ class Platform:
         """
         Return arch name (ie 'x86', 'x86_64')
         """
-        system = cls.get_system()
         arch = 'unknown'
-        if system == 'linux':
-            arch = cls._get_arch_linux()
-        elif system == 'macos':
-            arch = cls._get_arch_macos()
-        elif system == 'windows':
-            arch = (
-                cls._get_arch_windows_cygwin()
-                if os.name == 'posix'
-                else cls._get_arch_windows()
-            )
+        match cls.get_system():
+            case 'linux':
+                arch = cls._get_arch_linux()
+            case 'macos':
+                arch = cls._get_arch_macos()
+            case 'windows':
+                arch = (
+                    cls._get_arch_windows_cygwin()
+                    if os.name == 'posix'
+                    else cls._get_arch_windows()
+                )
         return arch
 
     @classmethod
