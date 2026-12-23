@@ -30,7 +30,7 @@ test-all: test        # Run tests for all versions
 		2.7) \
 			PYTHON=python$$VERSION make --no-print-directory check-python-pip || exit 1; \
 			;; \
-		3.??) \
+		3.*) \
 			PYTHON=python$$VERSION make --no-print-directory check-python-pip || exit 1; \
 			PYTHON=python$$VERSION make --no-print-directory check-python-test || exit 1; \
 			PYTHON=python$$VERSION make --no-print-directory check-python-lint || exit 1 \
