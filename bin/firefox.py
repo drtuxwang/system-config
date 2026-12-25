@@ -61,10 +61,7 @@ class Options:
             list(firefox_path.glob('*/lock')) +
             list(firefox_path.glob('*/*.log'))
         ):
-            try:
-                path.unlink()
-            except OSError:
-                continue
+            path.unlink(missing_ok=True)
 
     @staticmethod
     def _remove_junk_files(firefox_path: Path) -> None:
@@ -81,10 +78,7 @@ class Options:
                             if not ispattern.search(line):
                                 print(line, end='', file=ofile)
             except OSError:
-                try:
-                    path_new.unlink()
-                except OSError:
-                    continue
+                path_new.unlink(missing_ok=True)
             else:
                 try:
                     path_new.replace(path)
@@ -106,10 +100,7 @@ class Options:
                                 file=ofile,
                             )
             except OSError:
-                try:
-                    path_new.unlink()
-                except OSError:
-                    pass
+                path_new.unlink(missing_ok=True)
             else:
                 try:
                     path_new.replace(path)

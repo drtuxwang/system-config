@@ -225,7 +225,7 @@ class Main:
             target_link = target_path.readlink()  # type: ignore
             if target_link == source_link:
                 return
-            target_path.unlink()
+            target_path.unlink(missing_ok=True)
             logger.info(
                 '[%s] Updating "%s" link.',
                 self._get_stats(),

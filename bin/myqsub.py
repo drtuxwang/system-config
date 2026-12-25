@@ -17,8 +17,8 @@ from logging_mod import Message
 from subtask_mod import Task
 from task_mod import Tasks
 
-RELEASE = '3.3.1'
-VERSION = 20251213
+RELEASE = '3.3.2'
+VERSION = 20261225
 
 
 class Options:
@@ -351,7 +351,7 @@ class Main:
                 ) from exception
         lock_path = self._lock()
         self._submit(options)
-        lock_path.unlink()
+        lock_path.unlink(missing_ok=True)
 
         if not self._has_myqsd():
             myqsd = Command('myqsd', args=['1'], errors='stop')

@@ -16,8 +16,8 @@ from command_mod import Command, CommandFile
 from subtask_mod import Daemon
 from task_mod import Tasks
 
-RELEASE = '3.3.3'
-VERSION = 20260223
+RELEASE = '3.3.4'
+VERSION = 20261225
 PURGE_TIME = 604800
 
 
@@ -153,7 +153,7 @@ class Lock:
         """
         Tasks.factory().killpids([self._pid])
         try:
-            self._path.unlink()
+            self._path.unlink(missing_ok=True)
         except OSError as exception:
             raise SystemExit(
                 f"{sys.argv[0]}: MyQS cannot remove lock: {self._path}"
@@ -212,7 +212,7 @@ class Main:
         for path in self._myqsdir.glob('*.[df]'):
             if time.time() - path.stat().st_mtime > delay:
                 print(f"MyQS purging finished job: {path}")
-                path.unlink()
+                path.unlink(missing_ok=True)
 
     @staticmethod
     def _get_info(path: Path) -> dict:
@@ -236,7 +236,7 @@ class Main:
                 if not Tasks.factory().haspgid(int(info['PGID'])):
                     time.sleep(0.25)
                     try:
-                        path.unlink()
+                        path.unlink(missing_ok=True)
                     except OSError:
                         continue
             slots_used += int(info.get('NCPUS', '0'))

@@ -46,10 +46,7 @@ class Main:
     def _config() -> None:
         path = Path(Path.home(), '.gnome2', 'evince', 'print-settings')
         if path.is_file():
-            try:
-                path.unlink()
-            except OSError:
-                pass
+            path.unlink(missing_ok=True)
 
     @staticmethod
     def _setenv() -> None:

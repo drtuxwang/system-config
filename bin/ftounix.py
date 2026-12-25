@@ -98,7 +98,7 @@ class Main:
                             f'{sys.argv[0]}: Cannot create "{path_new}" file.',
                         ) from exception
                     except UnicodeDecodeError as exception:
-                        path_new.unlink()
+                        path_new.unlink(missing_ok=True)
                         raise SystemExit(
                             f'{sys.argv[0]}: Cannot convert '
                             f'"{path}" binary file.',
@@ -110,7 +110,7 @@ class Main:
             try:
                 path_new.replace(path)
             except OSError as exception:
-                path_new.unlink()
+                path_new.unlink(missing_ok=True)
                 raise SystemExit(
                    f'{sys.argv[0]}: Cannot update "{path}" file.',
                 ) from exception

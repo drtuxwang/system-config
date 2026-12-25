@@ -240,7 +240,7 @@ class Main:
                 f'{sys.argv[0]}: Cannot create "{url_path}" file.',
             ) from exception
         if url_path.stat().st_size == 0:
-            url_path.unlink()
+            url_path.unlink(missing_ok=True)
 
     def _depends(
         self,

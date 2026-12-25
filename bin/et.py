@@ -61,7 +61,7 @@ class Main:
             # pylint: disable=no-member
         elif path.readlink() != link_path:  # type: ignore
             # pylint: enable=no-member
-            path.unlink()
+            path.unlink(missing_ok=True)
         if not path.is_symlink():
             try:
                 path.symlink_to(link_path)

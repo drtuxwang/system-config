@@ -91,7 +91,7 @@ class Options:
         try:
             path_new.replace(path)
         except OSError:
-            path_new.unlink()
+            path_new.unlink(missing_ok=True)
         return selected
 
     def parse(self, args: List[str]) -> None:
