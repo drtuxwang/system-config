@@ -30,8 +30,8 @@ from subtask_mod import Batch, Child, ExecutableCallError
 if os.name == 'nt':
     import winreg  # pylint: disable=import-error
 
-RELEASE = '7.4.0'
-VERSION = 20261223
+RELEASE = '7.4.1'
+VERSION = 20261225
 MYIP_URL = 'http://ifconfig.me'
 
 # pylint: disable=too-many-lines
@@ -135,6 +135,7 @@ class CommandThread(threading.Thread):
         Run thread
         """
         self._child = Child(self._command.get_cmdline()).run()
+        buf = bytearray()
         while True:
             try:
                 byte = self._child.stdout.read(1)
@@ -142,7 +143,8 @@ class CommandThread(threading.Thread):
                 continue
             if not byte:
                 break
-            self._stdout += byte.decode(errors='replace')
+            buf.append(byte)
+        self._stdout = buf.decode(errors='replace')
 
     def kill(self) -> None:
         """

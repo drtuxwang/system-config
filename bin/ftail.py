@@ -108,11 +108,11 @@ class Main:
     @staticmethod
     def _pipe(options: Options, pipe: TextIO) -> None:
         if options.get_lines() > 0:
-            buffer: List[str] = []
+            buf: List[str] = []
             for line in pipe:
                 line = line.rstrip('\n')
-                buffer = (buffer + [line])[-options.get_lines():]
-            for line in buffer:
+                buf = (buf + [line])[-options.get_lines():]
+            for line in buf:
                 try:
                     print(line)
                 except OSError as exception:

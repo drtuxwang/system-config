@@ -86,20 +86,20 @@ class Main:
 
     @staticmethod
     def _pipe(pipe: BinaryIO) -> None:
-        string = ''
+        buf = bytearray()
         while True:
             data = pipe.read(4096)
             if not data:
                 break
             for byte in data:
                 if 31 < byte < 127:
-                    string += chr(byte)
+                    buf.append(byte)
                 else:
-                    if len(string) >= 4:
-                        print(string)
-                    string = ''
-        if string:
-            print(string)
+                    if len(buf) >= 4:
+                        print(buf.decode(errors='replace'))
+                    buf.clear()
+        if len(buf) >= 4:
+            print(buf.decode(errors='replace'))
 
     def run(self) -> int:
         """

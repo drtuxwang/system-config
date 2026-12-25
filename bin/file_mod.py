@@ -13,8 +13,8 @@ import time
 from pathlib import Path
 from typing import Any, Generator, Union
 
-RELEASE = '2.10.1'
-VERSION = 20261222
+RELEASE = '2.10.2'
+VERSION = 20261225
 
 
 class FileStat:
@@ -247,21 +247,24 @@ class FileUtil:
         is_match = re.compile(pattern)
         try:
             with Path(file).open('rb') as ifile:
-                string = ''
+                buf = bytearray()
                 while True:  # pylint: disable = too-many-nested-blocks
                     data = ifile.read(4096)
                     if not data:
                         break
                     for byte in data:
                         if 31 < byte < 127:
-                            string += chr(byte)
+                            buf.append(byte)
                         else:
-                            if len(string) >= 4:
+                            if len(buf) >= 4:
+                                string = buf.decode(errors='replace')
                                 if is_match.search(string):
                                     yield string
-                            string = ''
-            if len(string) >= 4 and is_match.search(string):
-                yield string
+                            buf.clear()
+            if len(buf) >= 4:
+                string = buf.decode(errors='replace')
+                if is_match.search(string):
+                    yield string
         except OSError:
             pass
 

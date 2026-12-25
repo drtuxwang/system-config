@@ -335,7 +335,7 @@ class Encoder:
 
     def _run(self) -> None:
         child = Child(self._ffmpeg.get_cmdline()).run(error2output=True)
-        line = ''
+        buf = bytearray()
         ispattern = re.compile(
             '^$| version |^ *(built |configuration:|lib|Metadata:|Duration:|'
             'compatible_brands:|Stream|concat:|Program|service|lastkeyframe)|'
@@ -346,22 +346,18 @@ class Encoder:
         )
 
         while True:
-            byte = child.stdout.read(1)
-            line += byte.decode(errors='replace')
-            match byte:
-                case b'':
-                    break
-                case b'\n' | b'\r':
-                    if not ispattern.search(line):
-                        sys.stdout.write(line)
-                        sys.stdout.flush()
-                    line = ''
-                case b'\r':
-                    sys.stdout.write(line)
-                    line = ''
-
-        if not ispattern.search(line):
-            logger.info(line)
+            chunk = child.stdout.read(4096)
+            for byte in chunk:
+                match byte:
+                    case b'':
+                        break
+                    case b'\n' | b'\r':
+                        if not ispattern.search(buf.decode(errors='replace')):
+                            sys.stdout.write(buf.decode(errors='replace'))
+                            sys.stdout.flush()
+                        buf.clear()
+        if not ispattern.search(buf.decode(errors='replace')):
+            logger.info(buf.decode(errors='replace'))
         exitcode = child.wait()
         if exitcode:
             sys.exit(exitcode)
