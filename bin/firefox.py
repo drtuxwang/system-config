@@ -87,8 +87,7 @@ class Options:
 
     @staticmethod
     def _fix_xulstore(firefox_path: Path) -> None:
-        for directory in firefox_path.glob('*'):
-            path = Path(directory, 'xulstore.json')
+        for path in [Path(x) for x in firefox_path.glob('*/xulstore.json')]:
             path_new = Path(f'{path}.part')
             try:
                 with path.open(errors='replace') as ifile:
