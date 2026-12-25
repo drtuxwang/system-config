@@ -332,6 +332,7 @@ class Encoder:
         while True:
             chunk = child.stdout.read(4096)
             for byte in chunk:
+                buf.append(byte)
                 match byte:
                     case b'':
                         break
