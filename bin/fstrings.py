@@ -87,10 +87,7 @@ class Main:
     @staticmethod
     def _pipe(pipe: BinaryIO) -> None:
         buf = bytearray()
-        while True:
-            data = pipe.read(4096)
-            if not data:
-                break
+        while data := pipe.read(131072):
             for byte in data:
                 if 31 < byte < 127:
                     buf.append(byte)

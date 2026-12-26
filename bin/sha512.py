@@ -157,13 +157,10 @@ class Main:
 
     @staticmethod
     def _sha512sum(path: Path) -> str:
+        sha512 = hashlib.sha512()
         try:
             with path.open('rb') as ifile:
-                sha512 = hashlib.sha512()
-                while True:
-                    chunk = ifile.read(131072)
-                    if not chunk:
-                        break
+                while chunk := ifile.read(131072):
                     sha512.update(chunk)
         except (OSError, TypeError) as exception:
             raise SystemExit(

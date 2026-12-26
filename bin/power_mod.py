@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 from typing import List, Tuple
 
-RELEASE = '2.5.3'
-VERSION = 20261223
+RELEASE = '2.5.4'
+VERSION = 20261225
 
 
 class Battery:
@@ -477,15 +477,11 @@ class _System:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT
             ) as child:
-                while True:
-                    try:
-                        bline = child.stdout.readline()
-                    except (KeyboardInterrupt, OSError):
-                        break
-                    if not bline:
-                        break
-                    line = bline.decode(errors='replace')
-                    lines.append(line.rstrip('\n'))
+                try:
+                    while bline := child.stdout.readline().rstrip(b'\n'):
+                        lines.append(bline.decode(errors='replace'))
+                except (KeyboardInterrupt, OSError):
+                    pass
         except OSError as exception:
             raise ExecutableCallError(
                 f'Error in calling "{program}" program.',

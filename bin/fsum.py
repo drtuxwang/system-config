@@ -135,10 +135,7 @@ class Main:
         md5 = hashlib.md5()
         try:
             with path.open('rb') as ifile:
-                while True:
-                    chunk = ifile.read(131072)
-                    if not chunk:
-                        break
+                while chunk := ifile.read(131072):
                     md5.update(chunk)
         except (OSError, TypeError):
             print(f'{sys.argv[0]}: Cannot read "{path}" file', file=sys.stderr)
@@ -149,10 +146,7 @@ class Main:
         sha512 = hashlib.sha512()
         try:
             with path.open('rb') as ifile:
-                while True:
-                    chunk = ifile.read(131072)
-                    if not chunk:
-                        break
+                while chunk := ifile.read(131072):
                     sha512.update(chunk)
         except (OSError, TypeError):
             print(f'{sys.argv[0]}: Cannot read "{path}" file', file=sys.stderr)

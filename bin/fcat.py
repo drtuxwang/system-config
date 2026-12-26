@@ -72,10 +72,7 @@ class Main:
 
     @staticmethod
     def _pipe(pipe: BinaryIO) -> None:
-        while True:
-            data = pipe.read(4096)
-            if not data:
-                break
+        while data := pipe.read(131072):
             sys.stdout.buffer.write(data)
 
     @staticmethod

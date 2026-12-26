@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 from typing import Any, List, Sequence, Union
 
-RELEASE = '2.8.3'
-VERSION = 20261223
+RELEASE = '2.8.4'
+VERSION = 20261225
 
 
 class Command:
@@ -529,15 +529,13 @@ class Platform:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT
             ) as child:
-                while True:
-                    try:
-                        bline = child.stdout.readline()
-                    except (KeyboardInterrupt, OSError):
-                        break
-                    if not bline:
-                        break
-                    line = bline.decode(errors='replace')
-                    lines.append(line.rstrip('\n'))
+                try:
+                    while bline := child.stdout.readline():
+                        lines.append(
+                            bline.decode(errors='replace').rstrip('\n')
+                        )
+                except (KeyboardInterrupt, OSError):
+                    pass
         except OSError as exception:
             raise ExecutableCallError(
                 f'Error in calling "{program}" program.',

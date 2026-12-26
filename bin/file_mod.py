@@ -248,18 +248,15 @@ class FileUtil:
         try:
             with Path(file).open('rb') as ifile:
                 buf = bytearray()
-                while True:  # pylint: disable = too-many-nested-blocks
-                    data = ifile.read(4096)
-                    if not data:
-                        break
+                while data := ifile.read(131072):
                     for byte in data:
                         if 31 < byte < 127:
                             buf.append(byte)
                         else:
-                            if len(buf) >= 4:
-                                string = buf.decode(errors='replace')
-                                if is_match.search(string):
-                                    yield string
+                            if len(buf) >= 4 and is_match.search(
+                                string := buf.decode(errors='replace')
+                            ):
+                                yield string
                             buf.clear()
             if len(buf) >= 4:
                 string = buf.decode(errors='replace')

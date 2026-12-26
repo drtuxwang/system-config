@@ -345,20 +345,18 @@ class Encoder:
             'concat ->'
         )
 
-        while True:
-            chunk = child.stdout.read(4096)
+        while chunk := child.stdout.read(131072):
             for byte in chunk:
                 buf.append(byte)
-                match byte:
-                    case b'':
-                        break
-                    case b'\n' | b'\r':
-                        if not ispattern.search(buf.decode(errors='replace')):
-                            sys.stdout.write(buf.decode(errors='replace'))
-                            sys.stdout.flush()
-                        buf.clear()
-        if not ispattern.search(buf.decode(errors='replace')):
-            logger.info(buf.decode(errors='replace'))
+                if byte in (b'\n', b'\r'):
+                    if not ispattern.search(
+                        line := buf.decode(errors='replace')
+                    ):
+                        sys.stdout.write(line)
+                        sys.stdout.flush()
+                    buf.clear()
+        if buf and not ispattern.search(line := buf.decode(errors='replace')):
+            logger.info(line)
         exitcode = child.wait()
         if exitcode:
             sys.exit(exitcode)

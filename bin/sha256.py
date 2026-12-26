@@ -157,13 +157,10 @@ class Main:
 
     @staticmethod
     def _sha256sum(path: Path) -> str:
+        sha256 = hashlib.sha256()
         try:
             with path.open('rb') as ifile:
-                sha256 = hashlib.sha256()
-                while True:
-                    chunk = ifile.read(131072)
-                    if not chunk:
-                        break
+                while chunk := ifile.read(131072):
                     sha256.update(chunk)
         except (OSError, TypeError) as exception:
             raise SystemExit(

@@ -17,8 +17,8 @@ from typing import Any, Callable, Dict, List, Union
 
 from command_mod import Command
 
-RELEASE = '2.4.2'
-VERSION = 20260628
+RELEASE = '2.4.3'
+VERSION = 20261225
 
 BUFFER_SIZE = 131072
 
@@ -163,7 +163,6 @@ class Task:
 
     @staticmethod
     def _send_stdin(child: subprocess.Popen, info: dict) -> None:
-
         for line in info['stdin']:
             try:
                 child.stdin.write(line.encode() + b"\n")
@@ -176,30 +175,24 @@ class Task:
         ismatch = re.compile(info['pattern']) if info['pattern'] else None
         replace = info['replace']
 
-        while True:
-            try:
-                line = child.stdout.readline().decode(errors='replace')
-            except (KeyboardInterrupt, OSError):
-                break
-            if not line:
-                break
-            if not ismatch or not ismatch.search(line):
-                sys.stdout.write(line.replace(replace[0], replace[1]))
+        try:
+            while line := child.stdout.readline().decode(errors='replace'):
+                if not ismatch or not ismatch.search(line):
+                    sys.stdout.write(line.replace(replace[0], replace[1]))
+        except (KeyboardInterrupt, OSError):
+            pass
 
     @staticmethod
     def _recv_stderr(child: subprocess.Popen, info: dict) -> None:
         ismatch = re.compile(info['pattern']) if info['pattern'] else None
         replace = info['replace']
 
-        while True:
-            try:
-                line = child.stderr.readline().decode(errors='replace')
-            except (KeyboardInterrupt, OSError):
-                break
-            if not line:
-                break
-            if not ismatch or not ismatch.search(line):
-                sys.stderr.write(line.replace(replace[0], replace[1]))
+        try:
+            while line := child.stderr.readline().decode(errors='replace'):
+                if not ismatch or not ismatch.search(line):
+                    sys.stderr.write(line.replace(replace[0], replace[1]))
+        except (KeyboardInterrupt, OSError):
+            pass
 
     @staticmethod
     def _interactive_run(cmdline: List[str], info: dict) -> int:
@@ -380,10 +373,7 @@ class Batch(Task):
         mode = 'ab' if append else 'wb'
         try:
             with path.open(mode) as ofile:
-                while True:
-                    chunk = child.stdout.read(4096)
-                    if not chunk:
-                        break
+                while chunk := child.stdout.read(131072):
                     ofile.write(chunk)
         except KeyboardInterrupt:
             pass
@@ -406,25 +396,19 @@ class Batch(Task):
         if file:
             self._write_file(child, Path(file), info['append'])
         else:
-            while True:
-                try:
-                    line = child.stdout.readline().decode(errors='replace')
-                except (KeyboardInterrupt, OSError):
-                    break
-                if not line:
-                    break
-                if ismatch.search(line):
-                    self._status['output'].append(line.rstrip('\n'))
+            try:
+                while line := child.stdout.readline().decode(errors='replace'):
+                    if ismatch.search(line):
+                        self._status['output'].append(line.rstrip('\n'))
+            except (KeyboardInterrupt, OSError):
+                pass
         if not info['error2output']:
-            while True:
-                try:
-                    line = child.stderr.readline().decode(errors='replace')
-                except (KeyboardInterrupt, OSError):
-                    break
-                if not line:
-                    break
-                if ismatch.search(line):
-                    self._status['error'].append(line.rstrip('\n'))
+            try:
+                while line := child.stderr.readline().decode(errors='replace'):
+                    if ismatch.search(line):
+                        self._status['error'].append(line.rstrip('\n'))
+            except (KeyboardInterrupt, OSError):
+                pass
         return child.wait()
 
     def run(self, **kwargs: Any) -> int:
@@ -557,16 +541,10 @@ class Exec(Task):
                 stderr=subprocess.PIPE,
                 env=info['env']
             ) as child:
-                while True:
-                    byte = child.stdout.read(1)
-                    if not byte:
-                        break
+                while byte := child.stdout.read(1):
                     stdout_write(byte)
                     sys.stdout.flush()
-                while True:
-                    byte = child.stderr.read(1)
-                    if not byte:
-                        break
+                while byte := child.stderr.read(1):
                     stderr_write(byte)
                     sys.stderr.flush()
                 exitcode = child.wait()
@@ -691,12 +669,9 @@ class Main:
         if file:
             try:
                 with Path(file).open('ab') as ofile:
-                    while True:
-                        byte = child.stdout.read(1)
-                        if not byte:
-                            break
+                    while byte := child.stdout.read(1):
                         ofile.write(byte)
-                        ofile.flush()  # Unbuffered
+                        ofile.flush()
             except OSError:
                 pass
         else:
