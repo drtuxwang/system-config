@@ -176,7 +176,7 @@ the years.
  * software/get-edge.bash          Edge 152.0.4191.66 (Official) portable app
  * software/get-firefox.bash       Firefox 153.0esr (Official) portable app
  * software/get-freecol.bash       FreeCol 1.2.0 (Official) bubblewrap portable app
- * software/get-git.bash           GIT 2.51.3 (Official) source code
+ * software/get-git.bash           GIT 2.56.1 (Official) source code
  * software/get-git-lfs.bash       Git LFS 3.7.1 (Official) portable app
  * software/get-gnome-hearts.bash  Gnome Hearts 0.3.2 (Debian 9) portable app
  * software/get-golang.bash        Golang 1.25.13 (Official) portable app
