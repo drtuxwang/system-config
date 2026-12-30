@@ -8,7 +8,7 @@ set -e
 
 source_settings() {
     NAME="7zip"
-    VERSION="26.06"
+    VERSION="26.07"
     PORT="source-cpp"
 
     APP_DIRECTORY="${NAME}_$VERSION-$PORT"
@@ -23,7 +23,7 @@ source_settings() {
 
 windows_settings() {
     NAME="7zip"
-    VERSION="26.06"
+    VERSION="26.07"
     PORT="windows-x86"
 
     APP_DIRECTORY="${NAME}_$VERSION-$PORT"

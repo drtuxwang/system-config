@@ -8,7 +8,7 @@ set -e
 
 source_settings() {
     NAME="tmux"
-    VERSION="3.8a"
+    VERSION="3.8b"
     PORT="source-c"
 
     APP_DIRECTORY="${NAME}_$VERSION-$PORT"

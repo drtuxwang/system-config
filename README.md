@@ -167,7 +167,7 @@ the years.
  * software/check-files.bash       Check source files exists
  * software/files/*                Files for building
  * software/get-0ad.bash           0AD 0.28.0 (Debian 13) bubblewrap portable app
- * software/get-7zip.bash          7-Zip 26.06 (Official) source code & Windows portable app
+ * software/get-7zip.bash          7-Zip 26.07 (Official) source code & Windows portable app
  * software/get-asmc.bash          Asmc 2.40.13 (Official) portable app
  * software/get-audacity.bash      Audacity 3.7.9 (Official) portable app
  * software/get-busybox.bash       Busybox 1.37.0 (frippery.org) portable app
@@ -196,7 +196,7 @@ the years.
  * software/get-sequoia-pgp.bash   Sequoia PGP 1.4.1 (Official) source code
  * software/get-shotcut.bash       Shotcut 26.1.30 (Official) portable app
  * software/get-signal.bash        Signal Desktop Latest (Official) portable app
- * software/get-tmux.bash          TMUX 3.8a (Official) source code
+ * software/get-tmux.bash          TMUX 3.8b (Official) source code
  * software/get-wesnoth.bash       Wesnoth 1.18.8 (Debian 13) bubblewrap portable app
  * software/get-wine.bash          WiNE 11.0 (Offical) bubblewrap portable app
  * software/setup-software.bash    Fetch and setup software
