@@ -11,10 +11,10 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Union
+from typing import Any, Generator, Union
 
-RELEASE = '2.9.0'
-VERSION = 20251221
+RELEASE = '2.10.2'
+VERSION = 20261225
 
 
 class FileStat:
@@ -237,39 +237,50 @@ class FileUtil:
         return str(path_new)
 
     @staticmethod
+    def fstrings(
+        file: Union[str, Path],
+        pattern: str,
+    ) -> Generator[str, None, None]:
+        """
+        Yield matches of pattern in binary file
+        """
+        is_match = re.compile(pattern)
+        try:
+            with Path(file).open('rb') as ifile:
+                buf = bytearray()
+                while data := ifile.read(131072):
+                    for byte in data:
+                        if 31 < byte < 127:
+                            buf.append(byte)
+                        else:
+                            if len(buf) >= 4 and is_match.search(
+                                string := buf.decode(errors='replace')
+                            ):
+                                yield string
+                            buf.clear()
+            if len(buf) >= 4:
+                string = buf.decode(errors='replace')
+                if is_match.search(string):
+                    yield string
+        except OSError:
+            pass
+
+    @classmethod
     def strings(
+        cls,
         file: Union[str, Path],
         pattern: str,
         full: bool = False,
     ) -> str:
         """
-        Return first match of pattern in binary file
+        Return matches of pattern in binary file (deprecated)
         """
-        is_match = re.compile(pattern)
-        matches = []
+        if full:
+            return '\n'.join(cls.fstrings(file, pattern))
         try:
-            with Path(file).open('rb') as ifile:
-                string = ''
-                while True:  # pylint: disable = too-many-nested-blocks
-                    data = ifile.read(4096)
-                    if not data:
-                        break
-                    for byte in data:
-                        if 31 < byte < 127:
-                            string += chr(byte)
-                        else:
-                            if len(string) >= 4:
-                                if is_match.search(string):
-                                    if full:
-                                        matches.append(string)
-                                        continue
-                                    return string
-                            string = ''
-            if len(string) >= 4 and is_match.search(string):
-                matches.append(string)
-        except OSError:
-            pass
-        return '\n'.join(matches)
+            return next(cls.fstrings(file, pattern))
+        except StopIteration:
+            return ''
 
     @staticmethod
     def tmpdir(name: Union[str, Path] = None) -> str:

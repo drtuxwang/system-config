@@ -225,10 +225,7 @@ class Main:
 
         try:
             with Path(f'{file}.part').open(mode) as ofile:
-                while True:
-                    chunk = conn.read(self._chunk_size)
-                    if not chunk:
-                        break
+                while chunk := conn.read(self._chunk_size):
                     tmpsize += len(chunk)
                     ofile.write(chunk)
                     print(f"\r  => {file} [{tmpsize}/{size}]", end='')

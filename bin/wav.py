@@ -199,14 +199,14 @@ class Media:
 
     def get_stream(self) -> Generator[Tuple[int, str], None, None]:
         """
-        Return stream
+        Yield stream
         """
         for key, value in sorted(self._stream.items()):
             yield key, value
 
     def get_stream_audio(self) -> Generator[Tuple[int, str], None, None]:
         """
-        Return audio stream
+        Yield audio stream
         """
         for key, value in sorted(self._stream.items()):
             if value.startswith('Audio: '):
@@ -319,7 +319,7 @@ class Encoder:
 
     def _run(self) -> None:
         child = Child(self._ffmpeg.get_cmdline()).run(error2output=True)
-        line = ''
+        buf = bytearray()
         ispattern = re.compile(
             '^$| version |^ *(built |configuration:|lib|Metadata:|Duration:|'
             'compatible_brands:|Stream|concat:|Program|service|lastkeyframe)|'
@@ -329,21 +329,17 @@ class Encoder:
             'concat ->'
         )
 
-        while True:
-            byte = child.stdout.read(1)
-            line += byte.decode(errors='replace')
-            if not byte:
-                break
-            if byte in (b'\n', b'\r'):
-                if not ispattern.search(line):
-                    sys.stdout.write(line)
-                    sys.stdout.flush()
-                line = ''
-            elif byte == b'\r':
-                sys.stdout.write(line)
-                line = ''
-
-        if not ispattern.search(line):
+        while chunk := child.stdout.read(131072):
+            for byte in chunk:
+                buf.append(byte)
+                if byte in (b'\n', b'\r'):
+                    if not ispattern.search(
+                        line := buf.decode(errors='replace')
+                    ):
+                        sys.stdout.write(line)
+                        sys.stdout.flush()
+                    buf.clear()
+        if buf and not ispattern.search(line := buf.decode(errors='replace')):
             logger.info(line)
         exitcode = child.wait()
         if exitcode:

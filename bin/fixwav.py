@@ -123,7 +123,7 @@ class Main:
         try:
             path_new.replace(path)
         except OSError as exception:
-            path_new.unlink()
+            path_new.unlink(missing_ok=True)
             raise SystemExit(
                 f'{sys.argv[0]}: Cannot update "{path}" file.',
             ) from exception

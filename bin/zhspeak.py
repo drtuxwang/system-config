@@ -20,8 +20,8 @@ from file_mod import FileUtil
 from subtask_mod import Batch, Exec, ExecutableCallError, Task
 from task_mod import Tasks
 
-RELEASE = '6.3.0'
-VERSION = 20241021
+RELEASE = '6.3.1'
+VERSION = 20261221
 
 
 class Options:
@@ -404,7 +404,7 @@ class ChineseDictionary:
 
     def map_speech(self, text: str) -> Generator[List[str], None, None]:
         """
-        Map Speech
+        Yield sounds
         """
         i = 0
         sounds = []

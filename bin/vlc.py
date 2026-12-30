@@ -52,7 +52,7 @@ class Options:
                 '.config',
                 'vlc',
                 'vlc-qt-interface.conf',
-            ).unlink()
+            ).unlink(missing_ok=True)
         except OSError:
             pass
 

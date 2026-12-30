@@ -103,10 +103,7 @@ class Main:
     @staticmethod
     def _remove(*paths: Path) -> None:
         for path in paths:
-            try:
-                path.unlink()
-            except OSError:
-                pass
+            path.unlink(missing_ok=True)
 
     def _replace(self, path: Path) -> None:
         path_new = Path(f'{path}.part')

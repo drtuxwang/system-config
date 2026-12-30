@@ -1,9 +1,9 @@
 IMAGES := "drtuxwang/.*"
 
 BUILD_DIRS := \
+	alpine-3.24 \
+	i386-alpine-3.24 \
 	alpine-3.23 \
-	i386-alpine-3.23 \
-	alpine-3.22 \
 	\
 	debian-13 \
 	i386-debian-13 \

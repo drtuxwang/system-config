@@ -52,12 +52,11 @@ class Main:
         for path in home.glob(
             '.config/libreoffice/*/user/egistrymodifications.xcu'
         ):
-            if path.is_file():
-                try:
-                    path.unlink()
-                    path.mkdir()
-                except OSError:
-                    pass
+            try:
+                path.unlink(missing_ok=True)
+                path.mkdir()
+            except OSError:
+                pass
 
         # Remove insecure macros scripting
         try:

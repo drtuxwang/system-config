@@ -9,7 +9,6 @@ import shutil
 import signal
 import sys
 from pathlib import Path
-from typing import Any
 
 from command_mod import Command
 from file_mod import FileUtil
@@ -44,10 +43,6 @@ class Main:
                     kwargs['newline'] = '\n'
                 return open(str(file), *args, **kwargs)
             Path.open = _open  # type: ignore
-        if sys.version_info < (3, 9):
-            def _readlink(file: Any) -> Path:
-                return Path(os.readlink(file))
-            Path.readlink = _readlink  # type: ignore
 
     def _punkbuster(self) -> None:
         path = Path(Path.home(), '.etwolf', 'pb')
@@ -61,7 +56,7 @@ class Main:
             # pylint: disable=no-member
         elif path.readlink() != link_path:  # type: ignore
             # pylint: enable=no-member
-            path.unlink()
+            path.unlink(missing_ok=True)
         if not path.is_symlink():
             try:
                 path.symlink_to(link_path)

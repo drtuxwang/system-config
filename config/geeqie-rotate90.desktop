@@ -2,7 +2,7 @@
 Version=1.0
 Type=Application
 Name=User Rotate Image Clockwise
-TryExec=irotate
-Exec=irotate -r 90 %f
+TryExec=irotate.py
+Exec=irotate.py -r 90 %f
 Categories=X-Geeqie;
 OnlyShowIn=X-Geeqie;

@@ -55,25 +55,26 @@ class Main:
 
             args = ['-d', '-c', path]
             suffix = path.suffix
-            if suffix == '.7z':
-                command = Command('7z', errors='stop')
-                args = ['x', '-so', path]
-            elif suffix in ('.lzma', '.xz'):
-                command = Command('xz', errors='stop')
-            elif suffix in ('.zst', '.zstd'):
-                command = Command('zstd', errors='stop')
-            elif suffix == '.bz2':
-                command = Command('bzip2', errors='stop')
-            elif suffix == '.gz':
-                command = Command('gzip', errors='stop')
-            else:
-                with gzip.open(path, 'r') as ifile:
-                    try:
-                        ifile.read(1)
-                        command = Command('gzip', errors='stop')
-                    except OSError:
-                        command = Command('fcat', errors='stop')
-                        args = [path]
+            match suffix:
+                case '.7z':
+                    command = Command('7z', errors='stop')
+                    args = ['x', '-so', path]
+                case '.lzma' | '.xz':
+                    command = Command('xz', errors='stop')
+                case '.zst' | '.zstd':
+                    command = Command('zstd', errors='stop')
+                case '.bz2':
+                    command = Command('bzip2', errors='stop')
+                case '.gz':
+                    command = Command('gzip', errors='stop')
+                case _:
+                    with gzip.open(path, 'r') as ifile:
+                        try:
+                            ifile.read(1)
+                            command = Command('gzip', errors='stop')
+                        except OSError:
+                            command = Command('fcat', errors='stop')
+                            args = [path]
 
             task = Task(command.get_cmdline() + args)
             task.run()

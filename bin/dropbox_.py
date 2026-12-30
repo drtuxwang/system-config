@@ -287,17 +287,18 @@ class Main:
         files = options.get_files()
 
         client = DropboxClient()
-        if action == 'ls':
-            errors = client.list(files)
-        elif action == 'get':
-            errors = client.download(files)
-        elif action == 'put':
-            errors = client.upload(files)
-        elif action == 'rm':
-            errors = client.remove(files)
-        else:
-            logger.error("Invalid action: %s", action)
-            return 1
+        match action:
+            case 'ls':
+                errors = client.list(files)
+            case 'get':
+                errors = client.download(files)
+            case 'put':
+                errors = client.upload(files)
+            case 'rm':
+                errors = client.remove(files)
+            case _:
+                logger.error("Invalid action: %s", action)
+                return 1
 
         if errors:
             logger.error("Total errors: %d", errors)

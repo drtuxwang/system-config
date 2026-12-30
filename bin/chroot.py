@@ -80,10 +80,7 @@ class Chroot:
             '/proc',
             Path(path, 'proc'),
         )
-        if (
-            Path('/shared').is_dir() and
-            Path(path, 'shared').is_dir()
-        ):
+        if Path('/shared').is_dir() and Path(path, 'shared').is_dir():
             self.mount_dir(
                 '-o',
                 'bind',

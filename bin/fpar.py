@@ -160,7 +160,7 @@ class Main:
                         f'Opening: {directory_path}/',
                     ))
                     if task.get_exitcode() == 0:
-                        par0_path.unlink()
+                        par0_path.unlink(missing_ok=True)
                         try:
                             par1_path.replace(par_path)
                             os.utime(par_path, (file_time, file_time))

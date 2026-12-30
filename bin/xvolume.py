@@ -82,14 +82,15 @@ class Options:
 
         volume = self._getvol()
         print("debugX1", volume)
-        if change == '+':
-            new_volume = min(round(int(volume+10.01), -1), MAX_VOLUME)
-        elif change == '-':
-            new_volume = max(round(int(volume-9.99), -1), 0)
-        elif change == '=':
-            new_volume = 100
-        else:
-            new_volume = min(volume, MAX_VOLUME)
+        match change:
+            case '+':
+                new_volume = min(round(int(volume+10.01), -1), MAX_VOLUME)
+            case '-':
+                new_volume = max(round(int(volume-9.99), -1), 0)
+            case '=':
+                new_volume = 100
+            case _:
+                new_volume = min(volume, MAX_VOLUME)
         self._settings = (volume, new_volume)
 
 

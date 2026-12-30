@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 from typing import Any, Generator, List, Tuple, Union
 
-from command_mod import Command, CommandFile, Platform
+from command_mod import Command, CommandFile, LooseVersion, Platform
 from file_mod import FileStat, FileUtil
 from power_mod import Battery
 from subtask_mod import Batch, Child, ExecutableCallError
@@ -30,8 +30,8 @@ from subtask_mod import Batch, Child, ExecutableCallError
 if os.name == 'nt':
     import winreg  # pylint: disable=import-error
 
-RELEASE = '7.2.1'
-VERSION = 20261022
+RELEASE = '7.4.3'
+VERSION = 20261229
 MYIP_URL = 'http://ifconfig.me'
 
 # pylint: disable=too-many-lines
@@ -135,14 +135,11 @@ class CommandThread(threading.Thread):
         Run thread
         """
         self._child = Child(self._command.get_cmdline()).run()
-        while True:
-            try:
-                byte = self._child.stdout.read(1)
-            except AttributeError:
-                continue
-            if not byte:
-                break
-            self._stdout += byte.decode(errors='replace')
+        buf = bytearray()
+        while chunk := self._child.stdout.read(131072):
+            for byte in chunk:
+                buf.append(byte)
+        self._stdout = buf.decode(errors='replace')
 
     def kill(self) -> None:
         """
@@ -274,7 +271,7 @@ class Detect:
             value=info['CPU Clocks'],
             comment='MHz',
         )
-        for key, value in reversed(sorted(info['CPU Cache'].items())):
+        for key, value in sorted(info['CPU Cache'].items(), key=LooseVersion):
             Writer.output(name=f'CPU L{key} Cache', value=value)
         for n, value in info['CPU Processors']:
             Writer.output(name=f'CPU Processor {n}', value=value)
@@ -508,12 +505,12 @@ class OperatingSystem:
             if task.has_output():
                 try:
                     glibc = task.get_output()[0].split()[2]
-                    version = FileUtil.strings(
-                        glibc, 'GNU C Library').split(
-                            'version')[1].replace(',', ' ').split()[0]
+                    version = next(
+                        FileUtil.fstrings(glibc, 'GNU C Library')
+                    ).split('version')[1].replace(',', ' ').split()[0]
                     if version.endswith('.'):
                         version = version[:-1]
-                except IndexError:
+                except (IndexError, StopIteration):
                     pass
                 else:
                     Writer.output(
@@ -608,10 +605,11 @@ class OperatingSystem:
         info['CPU Processors'] = []
         info['CPU Cache'] = {}
         info['CPU Vulnerabilities'] = []
-        if Platform.get_arch() == 'x86':
-            info['CPU Type'] = 'x86'
-        elif Platform.get_arch() == 'x86_64':
-            info['CPU Type'] = 'x86'
+        match Platform.get_arch():
+            case 'x86':
+                info['CPU Type'] = 'x86'
+            case 'x86_64':
+                info['CPU Type'] = 'x86'
         return info
 
     def get_sys_info(self) -> dict:
@@ -692,24 +690,29 @@ class PosixSystem(OperatingSystem):
                     f'{battery.get_type()} ' f'{battery.get_capacity_max()}'
                     f'mAh/{battery.get_voltage()}mV'
                 )
-                if battery.get_charge() == '-':
-                    state = '-'
-                    if battery.get_rate() > 0:
-                        state += str(battery.get_rate()) + 'mA'
-                        if battery.get_voltage() > 0:
-                            power = battery.get_rate() * battery.get_voltage()
-                            state += f', {power / 1000000:4.2f}W'
-                        hours = battery.get_capacity() / battery.get_rate()
-                        state += f', {hours:3.1f}h'
-                elif battery.get_charge() == '+':
-                    state = '+'
-                    if battery.get_rate() > 0:
-                        state += str(battery.get_rate()) + 'mA'
-                        if battery.get_voltage() > 0:
-                            power = battery.get_rate() * battery.get_voltage()
-                            state += f', {power / 1000000:4.2f}W'
-                else:
-                    state = 'Unused'
+                match battery.get_charge():
+                    case '-':
+                        state = '-'
+                        if battery.get_rate() > 0:
+                            state += str(battery.get_rate()) + 'mA'
+                            if battery.get_voltage() > 0:
+                                power = (
+                                    battery.get_rate() * battery.get_voltage()
+                                )
+                                state += f', {power / 1000000:4.2f}W'
+                            hours = battery.get_capacity() / battery.get_rate()
+                            state += f', {hours:3.1f}h'
+                    case '+':
+                        state = '+'
+                        if battery.get_rate() > 0:
+                            state += str(battery.get_rate()) + 'mA'
+                            if battery.get_voltage() > 0:
+                                power = (
+                                    battery.get_rate() * battery.get_voltage()
+                                )
+                                state += f', {power / 1000000:4.2f}W'
+                    case _:
+                        state = 'Unused'
 
                 # Add battery percent and threshold
                 start, stop = battery.get_thresholds()
@@ -1333,7 +1336,7 @@ class LinuxSystem(PosixSystem):
             for x in Path('/dev/input/by-path').glob('*')
             if 'event' in str(x)
         ]
-        for device in sorted(devices):
+        for device in sorted(set(devices), key=LooseVersion):
             if device.exists():
                 Writer.output(
                     name='Input device',
@@ -1824,16 +1827,14 @@ class LinuxSystem(PosixSystem):
 
     @classmethod
     def _scan_cache(cls, info: dict, lines: List[str]) -> None:
-        for cache in sorted(
-            glob.glob('/sys/devices/system/cpu/cpu0/cache/index*'),
-        ):
+        for cache in glob.glob('/sys/devices/system/cpu/cpu0/cache/index*'):
             try:
                 level = cls._read_file(cache, 'level')[0]
-                type_ = cls._read_file(cache, 'type')[0]
-                if type_ == 'Data':
-                    level += 'd'
-                elif type_ == 'Instruction':
-                    level += 'i'
+                match cls._read_file(cache, 'type')[0]:
+                    case 'Data':
+                        level += 'd'
+                    case 'Instruction':
+                        level += 'i'
                 info['CPU Cache'][level] = (
                     f"{int(cls._read_file(cache, 'size')[0].rstrip('K'))} KiB"
                 )
@@ -2593,10 +2594,6 @@ class Main:
                     kwargs['newline'] = '\n'
                 return open(str(file), *args, **kwargs)
             Path.open = _open  # type: ignore
-        if sys.version_info < (3, 9):
-            def _readlink(file: Any) -> Path:
-                return Path(os.readlink(file))
-            Path.readlink = _readlink  # type: ignore
 
     @staticmethod
     def run() -> int:

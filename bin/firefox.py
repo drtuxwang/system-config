@@ -61,10 +61,7 @@ class Options:
             list(firefox_path.glob('*/lock')) +
             list(firefox_path.glob('*/*.log'))
         ):
-            try:
-                path.unlink()
-            except OSError:
-                continue
+            path.unlink(missing_ok=True)
 
     @staticmethod
     def _remove_junk_files(firefox_path: Path) -> None:
@@ -81,10 +78,7 @@ class Options:
                             if not ispattern.search(line):
                                 print(line, end='', file=ofile)
             except OSError:
-                try:
-                    path_new.unlink()
-                except OSError:
-                    continue
+                path_new.unlink(missing_ok=True)
             else:
                 try:
                     path_new.replace(path)
@@ -93,8 +87,7 @@ class Options:
 
     @staticmethod
     def _fix_xulstore(firefox_path: Path) -> None:
-        for directory in firefox_path.glob('*'):
-            path = Path(directory, 'xulstore.json')
+        for path in [Path(x) for x in firefox_path.glob('*/xulstore.json')]:
             path_new = Path(f'{path}.part')
             try:
                 with path.open(errors='replace') as ifile:
@@ -106,10 +99,7 @@ class Options:
                                 file=ofile,
                             )
             except OSError:
-                try:
-                    path_new.unlink()
-                except OSError:
-                    pass
+                path_new.unlink(missing_ok=True)
             else:
                 try:
                     path_new.replace(path)
@@ -319,9 +309,14 @@ class Options:
             for path in firefox_path.glob(
                 '*/storage/default/moz-extension*/*/*.sqlite'
             ):
-                matches = FileUtil.strings(path, 'video|downloaded', full=True)
-                if 'video' in matches and 'downloaded' in matches:
-                    cls._redirect_tmpdir(Path(str(path).split('^', 1)[0]))
+                try:
+                    if (
+                        next(FileUtil.fstrings(path, 'video')) and
+                        next(FileUtil.fstrings(path, 'downloaded'))
+                    ):
+                        cls._redirect_tmpdir(Path(str(path).split('^', 1)[0]))
+                except StopIteration:
+                    pass
 
     def parse(self, args: List[str]) -> None:
         """

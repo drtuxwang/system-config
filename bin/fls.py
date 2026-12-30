@@ -175,23 +175,23 @@ class Main:
         options: Options,
         file_stats: List[FileStat],
     ) -> Union[Iterator[FileStat], List[FileStat]]:
-        order = options.get_order()
-        if order == 'ctime':
-            file_stats = sorted(file_stats, key=lambda s: s.get_ctime())
-        elif order == 'mtime':
-            file_stats = sorted(file_stats, key=lambda s: s.get_mtime())
-        elif order == 'size':
-            file_stats = sorted(file_stats, key=lambda s: s.get_size())
-        elif order == 'version':
-            file_stats = sorted(
-                file_stats,
-                key=lambda s: LooseVersion(s.get_file()),
-            )
-        else:
-            file_stats = sorted(
-                file_stats,
-                key=lambda s: AlnumVersion(s.get_file()),
-            )
+        match options.get_order():
+            case 'ctime':
+                file_stats = sorted(file_stats, key=lambda s: s.get_ctime())
+            case 'mtime':
+                file_stats = sorted(file_stats, key=lambda s: s.get_mtime())
+            case 'size':
+                file_stats = sorted(file_stats, key=lambda s: s.get_size())
+            case 'version':
+                file_stats = sorted(
+                    file_stats,
+                    key=lambda s: LooseVersion(s.get_file()),
+                )
+            case _:
+                file_stats = sorted(
+                    file_stats,
+                    key=lambda s: AlnumVersion(s.get_file()),
+                )
         if options.get_reverse_flag():
             return reversed(file_stats)
         return file_stats

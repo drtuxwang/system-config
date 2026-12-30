@@ -12,7 +12,7 @@ import signal
 import sys
 import time
 from pathlib import Path
-from typing import Any, BinaryIO, List
+from typing import BinaryIO, List
 
 from command_mod import Command
 from subtask_mod import Task
@@ -197,10 +197,7 @@ class VideoDownloader:
 
     @staticmethod
     def _copy(ifile: BinaryIO, ofile: BinaryIO) -> None:
-        while True:
-            chunk = ifile.read(131072)
-            if not chunk:
-                break
+        while chunk := ifile.read(131072):
             ofile.write(chunk)
 
     def join(self) -> None:
@@ -272,10 +269,6 @@ class Main:
                     kwargs['newline'] = '\n'
                 return open(str(file), *args, **kwargs)
             Path.open = _open  # type: ignore
-        if sys.version_info < (3, 9):
-            def _readlink(file: Any) -> Path:
-                return Path(os.readlink(file))
-            Path.readlink = _readlink  # type: ignore
 
     @staticmethod
     def run() -> int:

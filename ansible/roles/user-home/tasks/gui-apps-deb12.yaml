@@ -143,9 +143,11 @@
   loop:
   - geeqie-animate.desktop
   - geeqie-edit.desktop
+  - geeqie-open.desktop
   - geeqie-play.desktop
   - geeqie-rotate90.desktop
   - geeqie-rotate270.desktop
+  - geeqie-view.desktop
   copy:
     src: '{{ config_directory }}/{{ item }}'
     dest: '{{ home_directory }}/.config/geeqie/applications/{{ item }}'

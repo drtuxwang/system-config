@@ -160,10 +160,7 @@ class Main:
         try:
             with path.open('rb') as ifile:
                 md5 = hashlib.md5()
-                while True:
-                    chunk = ifile.read(131072)
-                    if not chunk:
-                        break
+                while chunk := ifile.read(131072):
                     md5.update(chunk)
         except (OSError, TypeError) as exception:
             raise SystemExit(

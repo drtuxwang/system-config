@@ -131,7 +131,7 @@ class Main:
                 '.zstd',
             ):
                 command = Command(f'un{suffix[1:]}', errors='stop')
-            elif suffix in ('.pyc', 'unsqlite'):
+            elif suffix in ('.pyc', '.sqlite'):
                 command = Command(f'un{suffix[1:]}', errors='stop')
                 args = [path]
             elif path.name.startswith('initr'):

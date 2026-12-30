@@ -137,7 +137,7 @@ class Media:
 
     def get_stream(self) -> Generator[Tuple[int, str], None, None]:
         """
-        Generates (stream-number, information) tuples.
+        Yield (stream-number, information) tuples.
         """
         for key, value in sorted(self._stream.items()):
             yield key, value
@@ -238,10 +238,11 @@ class Main:
     def _play(mode: str, files: List[str]) -> None:
         vlc = Command('vlc', errors='stop')
         vlc.set_args(['--no-repeat', '--no-loop'] + files)
-        if mode == 'audio':
-            vlc.append_arg('--novideo')
-        elif mode == 'video':
-            vlc.append_arg('--noaudio')
+        match mode:
+            case 'audio':
+                vlc.append_arg('--novideo')
+            case 'video':
+                vlc.append_arg('--noaudio')
 
         task = Batch(vlc.get_cmdline())
         task.run()
@@ -254,10 +255,11 @@ class Main:
     @staticmethod
     def _ytplay(mode: str, file: str) -> None:
         vlc = Command('vlc', args=['--no-repeat', '--no-loop'], errors='stop')
-        if mode == 'audio':
-            vlc.append_arg('--novideo')
-        elif mode == 'video':
-            vlc.append_arg('--noaudio')
+        match mode:
+            case 'audio':
+                vlc.append_arg('--novideo')
+            case 'video':
+                vlc.append_arg('--noaudio')
 
         ytdlp = Command('yt-dlp', errors='stop')
         ytdlp.set_args(['--get-url', '--format=best', file])

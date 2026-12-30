@@ -204,10 +204,7 @@ class Main:
         size = 0
         md5 = hashlib.md5()
 
-        while True:
-            chunk = child.stdout.read(131072)
-            if not chunk:
-                break
+        while chunk := child.stdout.read(131072):
             md5.update(chunk)
             size += len(chunk)
         pad = blocks * 2048 - size

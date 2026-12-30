@@ -18,8 +18,8 @@ from logging_mod import Message
 from subtask_mod import Exec, Task
 from task_mod import Tasks
 
-RELEASE = '3.2.1'
-VERSION = 20241021
+RELEASE = '3.2.2'
+VERSION = 20261223
 
 
 class Options:
@@ -209,12 +209,13 @@ class Main:
 
         # Determine run elapsed time
         start = float(info.get('START', '0'))
-        if path.suffix in ('.d', '.f'):
-            elapsed = float(info.get('FINISH', '0')) - start
-        elif path.suffix == '.r':
-            elapsed = time.time() - start
-        else:
-            elapsed = -1
+        match path.suffix:
+            case '.d' | '.f':
+                elapsed = float(info.get('FINISH', '0')) - start
+            case '.r':
+                elapsed = time.time() - start
+            case _:
+                elapsed = -1
         info['ETIME'] = f'{int(elapsed)}' if elapsed >= 0 else '-'
         info['LINES'] = json.loads(info.get('OUTPUT', '[]'))
 

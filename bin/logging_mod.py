@@ -2,7 +2,7 @@
 """
 Python log handling module
 
-Copyright GPL v2: 2018-2024 By Dr Colin Kong
+Copyright GPL v2: 2018-2026 By Dr Colin Kong
 """
 
 import logging
@@ -11,8 +11,8 @@ import sys
 import unicodedata
 from typing import List
 
-RELEASE = '1.4.1'
-VERSION = 20241026
+RELEASE = '1.4.2'
+VERSION = 20261223
 
 LOG_FORMAT = '%(asctime)s %(levelname)-8s %(message)s'
 
@@ -57,16 +57,17 @@ class Message(str):
         start = 0
         pos = 0
         for char in cls.isjunk.sub('', string):
-            if char == '\b':  # Move left
-                if pos > start:
-                    pos -= 1
-            elif char == '\r':  # Move to line start
-                pos = start
-            else:
-                chars[pos:pos+1] = [char]
-                pos += 1
-                if char == "\n":
-                    start = pos
+            match char:
+                case '\b':  # Move left
+                    if pos > start:
+                        pos -= 1
+                case '\r':  # Move to line start
+                    pos = start
+                case _:
+                    chars[pos:pos+1] = [char]
+                    pos += 1
+                    if char == "\n":
+                        start = pos
         return ''.join(chars)
 
     @staticmethod

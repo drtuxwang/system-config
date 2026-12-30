@@ -12,7 +12,7 @@ import shutil
 import signal
 import sys
 from pathlib import Path
-from typing import Any, List
+from typing import List
 
 from filelock import FileLock, Timeout  # type: ignore
 
@@ -83,10 +83,7 @@ class Options:
             'Last*',
         ):
             for path in config_path.glob(fileglob):
-                try:
-                    path.unlink()
-                except OSError:
-                    pass
+                path.unlink(missing_ok=True)
         ispattern = re.compile(
             r'^(lastDownload|lastSuccess|lastCheck|expires|softExpiration)=\d*'
         )
@@ -99,10 +96,7 @@ class Options:
                             if not ispattern.search(line):
                                 print(line, end='', file=ofile)
             except OSError:
-                try:
-                    path_new.unlink()
-                except OSError:
-                    continue
+                path_new.unlink(missing_ok=True)
             else:
                 try:
                     path_new.replace(path)
@@ -256,10 +250,6 @@ class Main:
                     kwargs['newline'] = '\n'
                 return open(str(file), *args, **kwargs)
             Path.open = _open  # type: ignore
-        if sys.version_info < (3, 9):
-            def _readlink(file: Any) -> Path:
-                return Path(os.readlink(file))
-            Path.readlink = _readlink  # type: ignore
 
     @staticmethod
     def run() -> int:

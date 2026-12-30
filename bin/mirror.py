@@ -11,7 +11,7 @@ import signal
 import sys
 import time
 from pathlib import Path
-from typing import Any, List
+from typing import List
 
 from logging_mod import ColoredFormatter
 from file_mod import FileStat
@@ -138,10 +138,6 @@ class Main:
                     kwargs['newline'] = '\n'
                 return open(str(file), *args, **kwargs)
             Path.open = _open  # type: ignore
-        if sys.version_info < (3, 9):
-            def _readlink(file: Any) -> Path:
-                return Path(os.readlink(file))
-            Path.readlink = _readlink  # type: ignore
 
     @staticmethod
     def _automount(directory: str, wait: int) -> None:
@@ -225,7 +221,7 @@ class Main:
             target_link = target_path.readlink()  # type: ignore
             if target_link == source_link:
                 return
-            target_path.unlink()
+            target_path.unlink(missing_ok=True)
             logger.info(
                 '[%s] Updating "%s" link.',
                 self._get_stats(),

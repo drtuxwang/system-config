@@ -103,22 +103,22 @@ class Main:
 
     @staticmethod
     def _format(options: Options, data: bytes) -> str:
+        buf = bytearray(b' ')
         if options.get_ascii_flag():
-            line = ' '
             for byte in data:
                 if 31 < byte < 127:
-                    line += f'   {chr(byte)}'
+                    buf.extend(b'   ')
+                    buf.append(byte)
                 elif byte == 10:
-                    line += r'  \n'
+                    buf.extend(b'  \\n')
                 elif byte == 13:
-                    line += r'  \r'
+                    buf.extend(b'  \\r')
                 else:
-                    line += f' {str(byte).zfill(3)}'
+                    buf.extend(f' {byte:03d}'.encode('ascii'))
         else:
-            line = ' '
             for byte in data:
-                line += f' {str(byte).rjust(3)}'
-        return line
+                buf.extend(f' {byte:3d}'.encode('ascii'))
+        return buf.decode(errors='replace')
 
     def run(self) -> int:
         """

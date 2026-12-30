@@ -152,10 +152,7 @@ class Main:
 
     @staticmethod
     def _copy(ifile: BinaryIO, ofile: BinaryIO) -> None:
-        while True:
-            chunk = ifile.read(131072)
-            if not chunk:
-                break
+        while chunk := ifile.read(131072):
             ofile.write(chunk)
 
     @classmethod

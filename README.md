@@ -75,9 +75,11 @@ the years.
  * config/daemon.json              Copy to "/etc/docker/" for Docker daemon setup
  * config/geeqie-animate.desktop   Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-edit.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
+ * config/geeqie-open.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-play.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-rotate270.desktop Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqie-rotate90.desktop  Copy to "~/.config/geeqie/applications" for Geeqie plugin
+ * config/geeqie-view.desktop      Copy to "~/.config/geeqie/applications" for Geeqie plugin
  * config/geeqierc.xml             Copy to "~/.config/geeqie/" for Geeqie setup
  * config/geeqierc.xml-deb12       Copy to "~/.config/geeqie/" for Geeqie setup
  * config/gitconfig                Copy to "~/.gitconfig" and edit
@@ -114,15 +116,15 @@ the years.
  * docker/bin/
  * docker/almalinux-9/             almalinux:9 based Docker images
  * docker/almalinux-10/            almalinux:10 based Docker images
+ * docker/alpine-3.24/             alpine:3.24 based Docker images
  * docker/alpine-3.23/             alpine:3.23 based Docker images
- * docker/alpine-3.22/             alpine:3.22 based Docker images
  * docker/busybox-1.37/            busybox:1.37 based Docker images
  * docker/centos-7/                centos:7 based Docker images
  * docker/debian-12/               debian:12-slim based Docker images
  * docker/debian-13/               debian:13-slim based Docker images
  * docker/golang-1.25/             golang:1.25-alpine based GO compiler app
  * docker/httpd-2.4/               httpd:2.4-alpine (Apache) based web server
- * docker/i386-alpine-3.23/        i386/alpine:3.23 based based Docker images
+ * docker/i386-alpine-3.24/        i386/alpine:3.24 based based Docker images
  * docker/i386-debian-13/          i386/debian:13-slim based Docker images
  * docker/nginx-1.26/              nginx:1.26-alpine based reverse proxy server
  * docker/oraclelinux-8/           oralcelinux:8 based Docker images
@@ -166,14 +168,15 @@ the years.
  * software/files/*                Files for building
  * software/get-0ad.bash           0AD 0.28.0 (Debian 13) bubblewrap portable app
  * software/get-7zip.bash          7-Zip 26.06 (Official) source code & Windows portable app
- * software/get-asmc.bash          Asmc 2.37.67 (Official) portable app
+ * software/get-asmc.bash          Asmc 2.40.13 (Official) portable app
  * software/get-audacity.bash      Audacity 3.7.9 (Official) portable app
  * software/get-busybox.bash       Busybox 1.37.0 (frippery.org) portable app
- * software/get-curl-impersonate.bash  curl-impersonate 2.3.2 (Official) portable app
+ * software/get-curl-impersonate.bash  curl-impersonate 2.4.2 (Official) portable app
  * software/get-dneo.bash          Deno 2.9.5 (Official) portable app
  * software/get-edge.bash          Edge 152.0.4191.66 (Official) portable app
  * software/get-firefox.bash       Firefox 153.0esr (Official) portable app
- * software/get-git.bash           GIT 2.51.3 (Official) source code
+ * software/get-freecol.bash       FreeCol 1.2.0 (Official) bubblewrap portable app
+ * software/get-git.bash           GIT 2.56.1 (Official) source code
  * software/get-git-lfs.bash       Git LFS 3.7.1 (Official) portable app
  * software/get-gnome-hearts.bash  Gnome Hearts 0.3.2 (Debian 9) portable app
  * software/get-golang.bash        Golang 1.25.13 (Official) portable app
@@ -187,13 +190,13 @@ the years.
  * software/get-isolinux.bash      ISOLIUX 4.05 (Debian 7) boot loader
  * software/get-k3s.bash           K3S 1.34.11 (Official) portable app
  * software/get-libreoffice.bash   LibreOffice 26.2.5.2 (Official) portable app
- * software/get-openjdk-jdk.bash   OpenJDK JDK 21.0.11 (Official) portable app
+ * software/get-openjdk-jdk.bash   OpenJDK JDK 21.0.13 (Official) portable app
  * software/get-openmpi.bash       Open MPI 5.0.10 (Official) source code
  * software/get-python.bash        Python 3.14.11 (Official) source code
  * software/get-sequoia-pgp.bash   Sequoia PGP 1.4.1 (Official) source code
  * software/get-shotcut.bash       Shotcut 26.1.30 (Official) portable app
  * software/get-signal.bash        Signal Desktop Latest (Official) portable app
- * software/get-tmux.bash          TMUX 3.8 (Official) source code
+ * software/get-tmux.bash          TMUX 3.8a (Official) source code
  * software/get-wesnoth.bash       Wesnoth 1.18.8 (Debian 13) bubblewrap portable app
  * software/get-wine.bash          WiNE 11.0 (Offical) bubblewrap portable app
  * software/setup-software.bash    Fetch and setup software

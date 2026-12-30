@@ -55,10 +55,11 @@ class Options:
             config = Configuration(path)
             old_speed = config.get_speed(self._device)
             if old_speed:
-                if speed == 0:
-                    speed = old_speed
-                elif speed == old_speed:
-                    return speed
+                match speed:
+                    case 0:
+                        speed = old_speed
+                    case old_speed:
+                        return speed
         else:
             config = Configuration()
         config.set_speed(self._device, speed)

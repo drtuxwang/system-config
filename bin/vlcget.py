@@ -124,7 +124,7 @@ class Main:
         if task.get_exitcode():
             raise SystemExit(task.get_exitcode())
 
-        path_new.unlink()
+        path_new.unlink(missing_ok=True)
 
         return 0
 
