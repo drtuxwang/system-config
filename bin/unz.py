@@ -126,6 +126,7 @@ class Main:
                 '.deb',
                 '.gpg',
                 '.pdf',
+                '.pgp',
                 '.squashfs',
                 '.zst',
                 '.zstd',
