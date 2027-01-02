@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 from typing import List
 
-from command_mod import Command
+from command_mod import Command, LooseVersion
 from subtask_mod import Batch, Exec
 
 
@@ -345,7 +345,10 @@ class Main:
 
     def _show_names(self) -> None:
         ismatch = re.compile(self._options.get_package_regex())
-        for key in sorted(self._packages, key=lambda s: s[0].split(':')):
+        for key in sorted(
+            self._packages,
+            key=lambda s: LooseVersion(s[0].split(':')),
+        ):
             name, arch = key.split(':')
             if ismatch.search(name):
                 print(f"{name}:{arch}")
